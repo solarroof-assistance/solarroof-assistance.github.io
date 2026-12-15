@@ -845,7 +845,7 @@ const fm=(x,d=0)=>(+x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFr
 const CH=['','— เลือก —','— choose —'];
 const SEL={p3ut:[CH,['MEA','กฟน. MEA','MEA'],['PEA','กฟภ. PEA','PEA']],p3tt:[CH,['n','ปกติ (อัตราก้าวหน้า)','Normal (progressive)'],['tou','TOU','TOU']],p3ph:[CH,['1','1 เฟส','Single-phase'],['3','3 เฟส','Three-phase']],p3buy:[CH,['1','เข้า','Yes'],['0','ไม่เข้า','No']],p3mt:[CH,...['Mono PERC','TOPCon','HJT','Back contact (HPBC / ABC)','Poly'].map(x=>[x,x,x])]};
 // Beta V.01: every finance field starts empty and must be filled (no defaults). Examples shown as placeholders only.
-const EX={p3cost:'150000',p3sub:'50000',p3bb:'2.20',p3by:'20',p3esc:'0',p3bb2:'0',p3om:'3000',p3ome:'3',p3dr:'4',p3n:'25',p3lp:'0',p3li:'5',p3ln:'5',p3mod:'LONGi LR8-66HVD-650M',p3wp:'650',p3imp:'15.86',p3gam:'-0.26',p3d1:'1',p3da:'0.35',p3inv:'Huawei SUN2000-5KTL-L1',p3kw:'5',p3eta:'97.8',p3nm:'2',p3ia:'12.5'};
+const EX={p3cost:'150000',p3sub:'75000',p3bb:'2.20',p3by:'20',p3esc:'0',p3bb2:'0',p3om:'3000',p3ome:'3',p3dr:'4',p3n:'25',p3lp:'0',p3li:'5',p3ln:'5',p3mod:'LONGi LR8-66HVD-650M',p3wp:'650',p3imp:'15.86',p3gam:'-0.26',p3d1:'1',p3da:'0.35',p3inv:'Huawei SUN2000-5KTL-L1',p3kw:'5',p3eta:'97.8',p3nm:'2',p3ia:'12.5'};
 function opts(){for(const id in SEL){const s=g(id),v=s.value;s.innerHTML=SEL[id].map(([k,th,en])=>`<option value="${k}">${TT(th,en)}</option>`).join('');s.value=v===undefined?'':v}
  for(const id in EX){const el=g(id);if(el)el.placeholder=TT('เช่น ','e.g. ')+EX[id]}}
 const EQ=['p3mod','p3mt','p3wp','p3imp','p3gam','p3d1','p3da','p3inv','p3kw','p3eta','p3nm','p3ia'];
