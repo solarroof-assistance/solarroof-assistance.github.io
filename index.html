@@ -3,32 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<style>#iab{position:sticky;top:0;z-index:999;background:#fff4d6;border-bottom:1px solid #e8c46a;padding:8px 12px;font-size:14px;line-height:1.45;color:#5a4300}
-#iab a.b{display:inline-block;margin:4px 6px 0 0;padding:4px 10px;border-radius:6px;background:#0b5cad;color:#fff;text-decoration:none;font-weight:600}
-#iab button{float:right;border:0;background:none;font-size:18px;line-height:1;color:#5a4300;cursor:pointer}
-html[lang=th] #iab .en,html[lang=en] #iab .th{display:none}</style>
 <script>
 (function(){var ua=navigator.userAgent||'';
- if(!/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger/i.test(ua))return;
+ if(!/Android/i.test(ua)||!/FBAN|FBAV|FB_IAB|Instagram|Messenger/i.test(ua))return;
  var q=new URLSearchParams(location.search);
  function toChrome(){var t=0;try{t=sessionStorage.getItem('srIab')}catch(e){}if(t||q.get('iab')==='0')return;
   try{sessionStorage.setItem('srIab','1')}catch(e){}
   var u=new URL(location.href);u.searchParams.set('iab','0');
   location.href='intent://'+location.host+location.pathname+location.search+location.hash+
    '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(u.href)+';end'}
- if(/Android/i.test(ua))addEventListener('load',function(){setTimeout(toChrome,300)});
- function bar(){if(document.getElementById('iab'))return;var d=document.createElement('div');d.id='iab';
-  var ios=/iPhone|iPad|iPod/i.test(ua);
-  d.innerHTML='<button type="button" aria-label="close">×</button>'+
-   '<span class="th">เปิดในแอปเฟส/IG อาจช้าหรือข้อมูลไม่ครบ แนะนำเปิดใน'+(ios?' Safari':'เบราว์เซอร์')+'</span>'+
-   '<span class="en">This in-app browser can be slow. Open in '+(ios?'Safari':'your browser')+' instead.</span><br>'+
-   (ios?'<a class="b" href="x-safari-'+location.href.replace(/[?&]iab=0/,'')+'"><span class="th">เปิดใน Safari</span><span class="en">Open in Safari</span></a>':'<a class="b" href="#" id="iabC"><span class="th">เปิดใน Chrome</span><span class="en">Open in Chrome</span></a>')+
-   '<span class="th">หรือกด ••• มุมขวา แล้วเลือก "เปิดในเบราว์เซอร์ภายนอก"</span>'+
-   '<span class="en">or tap ••• and choose "Open in external browser"</span>';
-  d.querySelector('button').onclick=function(){d.remove()};
-  var c=d.querySelector('#iabC');if(c)c.onclick=function(ev){ev.preventDefault();try{sessionStorage.removeItem('srIab')}catch(e){}q.delete('iab');toChrome()};
-  document.body.insertBefore(d,document.body.firstChild)}
- if(document.body)bar();else document.addEventListener('DOMContentLoaded',bar)})();
+ addEventListener('load',function(){setTimeout(toChrome,300)})})();
 </script>
 
 <meta name="description" content="คำนวณว่าแผงโซลาร์บนหลังคาบ้านในประเทศไทยผลิตไฟได้ปีละกี่หน่วย (kWh) ตามตำแหน่ง ทิศ และมุมเอียงของหลังคาแต่ละด้าน">
@@ -423,7 +407,7 @@ html:not(.sr-house) #load>.wrap>:not(h2):not(.lead):not(.srgate):not(.pv-note),h
     </div>
    </div>
   </div>
-  <p class="note" style="margin-top:14px"><span class="th">ที่มา: ค่าไฟ บ้านอยู่อาศัยหน่วยที่ 401 ขึ้นไป 4.3583 บาท + Ft 16.23 สตางค์ (ก.ย.–ธ.ค. 2569) + VAT 7% = 4.84 บาท/หน่วย, หน่วยที่ 201–400 = 4.62 · TOU บ้านอยู่อาศัย (อัตรา 1.2.2 ของ กฟภ.) On-Peak 5.7982 / Off-Peak 2.6369 บาท + Ft + VAT (ยังไม่ได้ยืนยันว่าเปลี่ยนในรอบ ก.ย. 2569 หรือไม่) · รับซื้อไฟ 2.20 บาท 20 ปี ตามมติ กพช. (รอ กกพ. ออกระเบียบ) · อุดหนุน 50,000 บาท/มิเตอร์ ระบบ 5–10 kWp ลงทะเบียน 27 ต.ค. 69–31 ม.ค. 70 · ราคาติดตั้งตลาดราว 25,000–30,000 บาท/kWp · ข้อมูลเหล่านี้เปลี่ยนได้ ตรวจกับการไฟฟ้าก่อนตัดสินใจ</span><span class="en">Sources: residential tariff above 400 kWh 4.3583 THB + Ft 16.23 satang (Sep–Dec 2026) + 7% VAT = 4.84 THB/kWh; 201–400 kWh = 4.62 · residential TOU (PEA rate 1.2.2) on-peak 5.7982 / off-peak 2.6369 THB + Ft + VAT (not yet confirmed whether it changed in Sep 2026) · buyback 2.20 THB for 20 years per NEPC resolution (ERC regulation pending) · subsidy 50,000 THB per meter for 5–10 kWp, registration 27 Oct 2026–31 Jan 2027 · market installed price about 25,000–30,000 THB/kWp · these change; check with your utility before deciding</span></p>
+  <p class="note" style="margin-top:14px"><span class="th">ที่มา: ค่าไฟ บ้านอยู่อาศัยหน่วยที่ 401 ขึ้นไป 4.3583 บาท + Ft 16.23 สตางค์ (ก.ย.–ธ.ค. 2569) + VAT 7% = 4.84 บาท/หน่วย, หน่วยที่ 201–400 = 4.62 · TOU บ้านอยู่อาศัย (อัตรา 1.2.2 ของ กฟภ.) On-Peak 5.7982 / Off-Peak 2.6369 บาท + Ft + VAT (ยังไม่ได้ยืนยันว่าเปลี่ยนในรอบ ก.ย. 2569 หรือไม่) · รับซื้อไฟ 2.20 บาท 20 ปี ตามมติ กพช. (รอ กกพ. ออกระเบียบ) · อุดหนุนตามที่จ่ายจริง ไม่เกิน 75,000 บาท ระบบ 3–10 kWp ลงทะเบียนถึง 31 มี.ค. 70 (โซลาร์ภาคประชาชน, MEA/PEA) · ราคาติดตั้งตลาดราว 25,000–30,000 บาท/kWp · ข้อมูลเหล่านี้เปลี่ยนได้ ตรวจกับการไฟฟ้าก่อนตัดสินใจ</span><span class="en">Sources: residential tariff above 400 kWh 4.3583 THB + Ft 16.23 satang (Sep–Dec 2026) + 7% VAT = 4.84 THB/kWh; 201–400 kWh = 4.62 · residential TOU (PEA rate 1.2.2) on-peak 5.7982 / off-peak 2.6369 THB + Ft + VAT (not yet confirmed whether it changed in Sep 2026) · buyback 2.20 THB for 20 years per NEPC resolution (ERC regulation pending) · subsidy up to 75,000 THB (actual cost) for 3–10 kWp, registration until 31 Mar 2027 (People's Solar, MEA/PEA) · market installed price about 25,000–30,000 THB/kWp · these change; check with your utility before deciding</span></p>
     <div class="srpdf">
      <button type="button" disabled aria-disabled="true"><span class="th">⬇ ส่งออกรายงาน PDF ของบ้านคุณ</span><span class="en">⬇ Export your home's PDF report</span></button>
      <p class="note" style="margin:6px 0 0"><span class="th">🔒 ฟีเจอร์ส่งออกรายงาน PDF ของบ้านคุณจะเปิดให้ใช้งานในเวอร์ชันเต็มเร็วๆ นี้ · ดูหน้าตารายงานฉบับเต็มได้จากตัวอย่างด้านล่าง</span><span class="en">🔒 Exporting a PDF report of your home is coming soon in the full version · see what the full report looks like in the sample below</span></p>
@@ -434,7 +418,7 @@ html:not(.sr-house) #load>.wrap>:not(h2):not(.lead):not(.srgate):not(.pv-note),h
      <div class="row"><button type="button" id="fioSave"><span class="th">บันทึกไฟล์ข้อมูล</span><span class="en">Save data file</span></button><input id="fioOpen" type="file" accept=".json,application/json" class="vh"><label class="pick sec" for="fioOpen"><span class="th">เปิดไฟล์ข้อมูล</span><span class="en">Open data file</span></label></div>
      <p class="note" id="fioMsg" aria-live="polite"></p>
     </div>
-<div class="rptbox" style="margin:26px 0 0;padding-top:18px;border-top:1px solid var(--line)"><p style="margin:0 0 8px;font-weight:600"><span class="th">📄 ตัวอย่างรายงานฉบับเต็ม 8 หน้า: บ้านจริง (อ.บางใหญ่ จ.นนทบุรี, 7.15 kWp)</span><span class="en">📄 Full report sample, 8 pages: a real house (Bang Yai, Nonthaburi, 7.15 kWp)</span></p><p style="margin:0"><a href="report_sample_TH.pdf" target="_blank" rel="noopener" style="display:inline-block;padding:8px 14px;border-radius:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;margin:0 8px 8px 0"><span class="th">เปิดตัวอย่างรายงาน (PDF ภาษาไทย)</span><span class="en">Open sample report (Thai PDF)</span></a><a href="report_sample_EN.pdf" target="_blank" rel="noopener" style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid var(--blue);color:var(--blue);text-decoration:none;font-weight:600;margin:0 8px 8px 0"><span class="th">ฉบับภาษาอังกฤษ (PDF)</span><span class="en">English PDF</span></a></p></div>
+<div class="rptbox" style="margin:26px 0 0;padding-top:18px;border-top:1px solid var(--line)"><p style="margin:0 0 8px;font-weight:600"><span class="th">📄 ตัวอย่างรายงานฉบับเต็ม 8 หน้า: บ้านจริง (อ.บางใหญ่ จ.นนทบุรี, 7.15 kWp)</span><span class="en">📄 Full report sample, 8 pages: a real house (Bang Yai, Nonthaburi, 7.15 kWp)</span></p><p style="margin:0"><a href="report_sample_TH.pdf" target="_blank" rel="noopener" style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid var(--blue);color:var(--blue);text-decoration:none;font-weight:600;margin:0 8px 8px 0"><span class="th">เปิดตัวอย่างรายงาน (PDF ภาษาไทย)</span><span class="en">Open sample report (Thai PDF)</span></a><a href="report_sample_EN.pdf" target="_blank" rel="noopener" style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid var(--blue);color:var(--blue);text-decoration:none;font-weight:600;margin:0 8px 8px 0"><span class="th">เปิดตัวอย่างรายงาน (PDF ภาษาอังกฤษ)</span><span class="en">Open sample report (English PDF)</span></a></p></div>
 
 </div></section>
 
@@ -815,7 +799,7 @@ p3ut:['กรุงเทพฯ นนทบุรี สมุทรปรา�
 p3tt:['ดูที่บิล ถ้ามีคำว่า TOU แปลว่าค่าไฟแพงถูกตามช่วงเวลา ถ้าไม่มีก็เป็นแบบปกติ','Look at your bill: "TOU" means the price changes with the time of day; otherwise it is the normal rate'],
 p3ph:['ดูที่บิลหรือที่มิเตอร์ ไฟ 1 เฟสมีสาย 2 เส้น ไฟ 3 เฟสมีสาย 4 เส้น บ้าน 1 เฟสติด inverter ใหญ่ไม่ได้','On the bill or at the meter: single-phase has 2 wires, three-phase has 4. Single-phase homes can\'t take a big inverter'],
 p3cost:['ใส่ราคารวมตามใบเสนอราคา (แผง inverter โครง สายไฟ ค่าแรง และค่าเดินเรื่องขอขนานไฟ/เปลี่ยนมิเตอร์) ถ้ายังไม่มีใบเสนอราคา ราคาตลาดตอนนี้ราว 25,000–30,000 บาท ต่อ kWp (ดูกำลังรวม kWp ในส่วนที่ 1)','Total from the installer\'s quote (panels, inverter, frame, cables, labour, and the grid-connection / meter paperwork). No quote yet? The market price is about 25,000–30,000 THB per kWp (see the total kWp in part 1)'],
-p3sub:['เงินที่รัฐคืนให้หลังติดตั้งและตรวจผ่านแล้ว ถ้าไม่ได้สิทธิ ใส่ 0','Money the government pays back after the system is installed and passes inspection. Not eligible? Enter 0'],
+p3sub:['เงินที่รัฐคืนให้หลังติดตั้งและตรวจผ่านแล้ว ตอนนี้ (โซลาร์ภาคประชาชน) รัฐคืนตามที่จ่ายจริง ไม่เกิน 75,000 บาท สำหรับระบบ 3–10 kWp ถ้าไม่ได้สิทธิ ใส่ 0','Money the government pays back after the system is installed and passes inspection. Now (People\'s Solar): actual cost, up to 75,000 THB, for 3–10 kWp systems. Not eligible? Enter 0'],
 p3bb:['ราคาที่การไฟฟ้าซื้อไฟส่วนที่บ้านใช้ไม่หมด ราคานี้ถูกกว่าค่าไฟที่เราซื้อ ใช้เองในบ้านจึงได้เงินมากกว่าขาย','What the utility pays for power the house doesn\'t use. It\'s less than you pay for power, so using it at home is worth more than selling it'],
 p3by:['การไฟฟ้ารับซื้อกี่ปีตามสัญญา','How many years the utility buys, per the contract'],
 p3buy:['ถ้าเข้า ไฟที่บ้านใช้ไม่หมดจะขายให้การไฟฟ้าได้ ถ้าไม่เข้า ไฟส่วนที่เหลือไม่ได้เงิน','If yes, power the house doesn\'t use is sold to the utility; if no, that power earns nothing'],
