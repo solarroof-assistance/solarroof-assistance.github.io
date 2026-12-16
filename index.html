@@ -207,19 +207,21 @@ html[lang=th] .sr .en,html[lang=en] .sr .th{display:none}
 .sr .sec,#lockDlg .sec{background:transparent!important;color:var(--blue)!important;border:1.5px solid var(--blue)!important}
 .sr .warn,.lockbox .warn{color:#b4530a;margin:8px 0 0}
 #f input:disabled{opacity:.7}#f .go:disabled{opacity:.45;cursor:not-allowed}
-.srgate{margin:4px 0 18px;padding:14px 16px;border:1.5px dashed var(--blue);border-radius:10px;background:color-mix(in srgb,var(--blue) 5%,transparent)}
+.srgate{margin:0 0 16px;padding:14px 16px;border:1.5px dashed var(--blue);border-radius:10px;background:color-mix(in srgb,var(--blue) 5%,transparent)}
 html.sr-house .srgate{display:none}
-html:not(.sr-house) #load>.wrap>:not(h2):not(.lead):not(.srgate):not(.pv-note),html:not(.sr-house) #fin>.wrap>:not(h2):not(.lead):not(.srgate):not(.pv-note):not(.rptbox){display:none!important}
+/* before the home is confirmed: inputs open, results and charts hidden, 16 Dec */
+html:not(.sr-house) .lres>:not(.srgate):not(.srlog),html:not(.sr-house) .fin-out>:not(.srgate):not(.p3need){display:none!important}
+.srlog{margin:16px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:14.5px}.srlog a{color:var(--blue)}
 #lockDlg{max-width:min(520px,92vw);border:0;border-radius:14px;padding:20px 22px;background:var(--bg);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.35)}
 #lockDlg::backdrop{background:rgba(0,0,0,.45)}#lockDlg li{font-size:14.5px}
 .dlgbtn{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 .p3 .srpdf{margin-top:22px}.p3 .srpdf button{min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px dashed var(--mute);background:transparent;color:var(--mute);font:inherit;font-weight:600;cursor:not-allowed}
 .p3need{margin:8px 0}
-@media print{body>*{display:none!important}body::before{content:"รุ่นทดลอง (Beta V.01) ยังพิมพ์หรือบันทึกผลของบ้านคุณเป็น PDF ไม่ได้ · Printing or saving your results as PDF is not available in Beta V.01";display:block;padding:40px;font:18px/1.6 sans-serif;color:#000}}
+@media print{body>*{display:none!important}body::before{content:"ยังพิมพ์หรือบันทึกผลของบ้านคุณเป็น PDF ไม่ได้ (Beta V.01) · Printing or saving your results as PDF is not available in Beta V.01";display:block;padding:40px;font:18px/1.6 sans-serif;color:#000}}
 </style>
 
 <section class="band"><div class="wrap">
-  <div class="top"><div><h1 data-i18n="h1">บ้านคุณผลิตไฟจากแดดได้เท่าไหร่</h1><p class="sr betabar"><span class="beta">Beta V.01</span> <span class="th">รุ่นทดลอง</span><span class="en">Trial version</span></p>
+  <div class="top"><div><h1 data-i18n="h1">บ้านคุณผลิตไฟจากแดดได้เท่าไหร่</h1><p class="sr betabar"><span class="beta">Beta V.01</span></p>
 <details class="sr pwahow" id="pwaHow" hidden style="margin:6px 0 0;font-size:13.5px;color:var(--mute)"><summary style="cursor:pointer;color:var(--blue)"><span class="th">📱 ติดตั้งเว็บนี้เป็นแอปบนมือถือ</span><span class="en">📱 Install this page as an app on your phone</span></summary>
 <ul style="margin:6px 0 0 18px;padding:0">
 <li><span class="th"><b>iPhone / iPad:</b> เปิดใน Safari → กดปุ่มแชร์ (สี่เหลี่ยมมีลูกศรชี้ขึ้น) → เลื่อนลงกด "เพิ่มไปยังหน้าจอโฮม" → กด "เพิ่ม"</span><span class="en"><b>iPhone / iPad:</b> open in Safari → tap Share (square with an up arrow) → scroll down to "Add to Home Screen" → tap "Add"</span></li>
@@ -242,10 +244,10 @@ html:not(.sr-house) #load>.wrap>:not(h2):not(.lead):not(.srgate):not(.pv-note),h
         <p class="err" id="err"></p>
       </form>
       <div class="sr lockbox" id="lockBox">
-        <div id="lockOff"><p style="margin:0 0 8px"><b><span class="th">รุ่นทดลอง: 1 เครื่อง ใช้ได้กับบ้าน 1 หลัง</span><span class="en">Beta: one device, one home</span></b> <span class="th">ส่วนนี้ลองตำแหน่งไหนก็ได้ ส่วนที่ 2–3 (การใช้ไฟของบ้าน และความคุ้มทุน) จะเปิดหลังยืนยันตำแหน่งบ้านของคุณ</span><span class="en">Try any location here. Parts 2–3 (household use and payback) open once you confirm your home's location.</span></p>
+        <div id="lockOff"><p style="margin:0 0 8px"><b><span class="th">ลงทะเบียน ใช้ได้กับบ้าน 1 หลัง</span><span class="en">Register: one home</span></b></p>
           <button type="button" id="lockBtn"><span class="th">ยืนยันว่านี่คือตำแหน่งบ้านของฉัน</span><span class="en">This is my home's location</span></button>
           <p class="note" id="lockMsg" style="margin:6px 0 0"></p></div>
-        <p id="lockOn" hidden style="margin:0">🔒 <span class="th">เครื่องนี้ใช้กับบ้านที่</span><span class="en">This device is set to the home at</span> <b id="lockWhere"></b> <span class="th">(ยืนยันเมื่อ</span><span class="en">(confirmed</span> <span id="lockAt"></span>) <span class="th">รุ่นทดลองเปลี่ยนตำแหน่งบ้านไม่ได้ ส่วนหลังคา 4 ด้านแก้ได้ตามปกติ</span><span class="en">The Beta can't change the home location; the 4 roof faces can still be edited.</span></p>
+        <p id="lockOn" hidden style="margin:0">🔒 <span class="th">ลงทะเบียนบ้านที่</span><span class="en">Registered home:</span> <b id="lockWhere"></b> <span class="th">(เมื่อ</span><span class="en">(confirmed</span> <span id="lockAt"></span>) <span class="th">เปลี่ยนตำแหน่งบ้านไม่ได้ ส่วนหลังคา 4 ด้านแก้ได้ตามปกติ</span><span class="en">The home location can't be changed; the 4 roof faces can still be edited.</span></p>
         <p class="note warn" id="lockWarn" hidden></p>
       </div>
       <div class="result" aria-live="polite">
@@ -279,7 +281,6 @@ html:not(.sr-house) #load>.wrap>:not(h2):not(.lead):not(.srgate):not(.pv-note),h
 <section class="band alt" id="load"><div class="wrap">
   <h2 style="margin-top:14px"><span class="th">บ้านคุณใช้ไฟจากแผงเองได้เท่าไหร่</span><span class="en">How much of the solar power will your home use itself?</span></h2>
   <p class="lead" style="margin-top:0"><span class="th">ใส่หน่วยไฟย้อนหลัง 12 เดือน แล้วถ่ายรูปหน้าปัดมิเตอร์ 7 วันตามเวลาที่แนะนำ หน้านี้จะหารูปแบบการใช้ไฟในแต่ละวัน แล้วเทียบกับไฟที่หลังคาผลิตทุก 15 นาที</span><span class="en">Enter the last 12 months of electricity use, then photograph the meter for 7 days at the suggested times. The page works out how your home uses power through the day and compares it with the roof's output every 15 minutes.</span></p>
-  <div class="sr srgate"><p style="margin:0 0 8px">🔒 <span class="th">ส่วนนี้เปิดหลังยืนยันตำแหน่งบ้านในส่วนที่ 1 (รุ่นทดลอง 1 เครื่องต่อ 1 บ้าน)</span><span class="en">This part opens after you confirm your home's location in part 1 (Beta: one home per device).</span></p><button type="button" class="sec"><span class="th">ไปยืนยันตำแหน่งบ้าน</span><span class="en">Go to confirm my home</span></button></div>
   <div class="lgrid">
     <div>
       <div class="panel">
@@ -307,6 +308,8 @@ html:not(.sr-house) #load>.wrap>:not(h2):not(.lead):not(.srgate):not(.pv-note),h
       </div>
     </div>
     <div class="lres">
+<div class="sr srgate"><p style="margin:0 0 8px">🔒 <span class="th">กรอกข้อมูลได้เลย ผลคำนวณและกราฟจะแสดงหลังยืนยันตำแหน่งบ้านในส่วนที่ 1</span><span class="en">You can fill this in now. Results and charts appear after you confirm your home's location in part 1.</span></p><button type="button" class="sec"><span class="th">ไปยืนยันตำแหน่งบ้าน</span><span class="en">Go to confirm my home</span></button></div>
+
       <div class="result" aria-live="polite" style="margin-top:0">
         <div id="conf"></div>
         <div><span class="big" id="scBig">–</span></div>
@@ -319,6 +322,7 @@ html:not(.sr-house) #load>.wrap>:not(h2):not(.lead):not(.srgate):not(.pv-note),h
         </div>
         <div class="cfh"><span class="th">คะแนนมาจากอะไร และเพิ่มได้อย่างไร</span><span class="en">What the score is made of, and how to raise it</span></div><ul class="cfl" id="cfl"></ul>
       </div>
+      <div class="srlog"><span class="th">📟 หากต้องการบริการ <b>Energy Logger 7 วัน</b> (เครื่องบันทึกการใช้ไฟของบ้านต่อเนื่องตลอด 7 วัน ไม่ต้องถ่ายรูปมิเตอร์เอง) ให้ติดต่อผู้จัดทำเพจ:</span><span class="en">📟 Want the <b>7-day Energy Logger</b> service (a device that records your home's use non-stop for 7 days, so no meter photos)? Contact the page team:</span> <a href="https://line.me/R/ti/p/@solarroofthai" target="_blank" rel="noopener">LINE @solarroofthai</a> · <a href="https://m.me/61597258005306" target="_blank" rel="noopener">Messenger</a></div>
       <div class="panel" style="margin-top:16px">
         <div class="mhead"><label style="margin:0"><span class="th">วันธรรมดาเดือน</span><span class="en">Weekday in </span><span id="dayM"></span><span class="th">: ไฟบ้าน vs ไฟแผง</span><span class="en">: home use vs solar</span></label><small>kW</small></div>
         <div class="fig dayfig"><svg id="dayc" role="img" aria-label="home use vs solar output through the day"></svg></div>
@@ -340,7 +344,6 @@ html:not(.sr-house) #load>.wrap>:not(h2):not(.lead):not(.srgate):not(.pv-note),h
 <section class="band p3" id="fin"><div class="wrap">
   <h2 style="margin-top:14px"><span class="th">ติดแล้วคุ้มไหม: ขายไฟ ค่าไฟที่ประหยัด และระยะคืนทุน</span><span class="en">Is it worth it: export, bill savings and payback</span></h2>
   <p class="lead" style="margin-top:0"><span class="th">เอาไฟที่หลังคาผลิตได้ (ส่วนที่ 1) มาเทียบกับไฟที่บ้านใช้ (ส่วนที่ 2) ดูว่าใช้เองได้เท่าไร เหลือขายเท่าไร แล้วคิดเงินให้ 25 ปี โดยนับว่าแผงผลิตไฟได้น้อยลงทุกปีด้วย</span><span class="en">Uses the roof output (part 1) and the household load (part 2) to split self-used and exported energy, then builds a 25-year cash flow including module degradation</span></p>
-  <div class="sr srgate"><p style="margin:0 0 8px">🔒 <span class="th">ส่วนนี้เปิดหลังยืนยันตำแหน่งบ้านในส่วนที่ 1 (รุ่นทดลอง 1 เครื่องต่อ 1 บ้าน)</span><span class="en">This part opens after you confirm your home's location in part 1 (Beta: one home per device).</span></p><button type="button" class="sec"><span class="th">ไปยืนยันตำแหน่งบ้าน</span><span class="en">Go to confirm my home</span></button></div>
   <div class="fgrid">
    <div class="fin-in">
     <h3><span class="th">ข้อมูลพื้นฐาน</span><span class="en">Basic</span></h3>
@@ -387,6 +390,8 @@ html:not(.sr-house) #load>.wrap>:not(h2):not(.lead):not(.srgate):not(.pv-note),h
     </details>
    </div>
    <div class="fin-out" aria-live="polite">
+<div class="sr srgate"><p style="margin:0 0 8px">🔒 <span class="th">กรอกข้อมูลได้เลย ผลคำนวณและกราฟจะแสดงหลังยืนยันตำแหน่งบ้านในส่วนที่ 1</span><span class="en">You can fill this in now. Results and charts appear after you confirm your home's location in part 1.</span></p><button type="button" class="sec"><span class="th">ไปยืนยันตำแหน่งบ้าน</span><span class="en">Go to confirm my home</span></button></div>
+
     <div class="fk"><div><b id="f_pb">–</b><span><span class="th">ปีคืนทุน</span><span class="en">payback (years)</span></span></div>
      <div><b id="f_irr">–</b><span>IRR</span></div>
      <div><b id="f_npv">–</b><span><span class="th">NPV (บาท)</span><span class="en">NPV (THB)</span></span></div>
@@ -437,7 +442,7 @@ html:not(.sr-house) #load>.wrap>:not(h2):not(.lead):not(.srgate):not(.pv-note),h
       <li data-i18n="lim2"><b>ไม่คิดการตัดยอด (clipping) ของ inverter</b> ถ้า inverter เล็กกว่ากำลังแผงรวม ไฟจริงจะต่ำกว่านี้เล็กน้อย</li>
       <li data-i18n="lim3"><b>ไม่รวมเงาบัง</b> จากต้นไม้ อาคาร หรือหลังคาเอง เจ้าของบ้านต้องพิจารณาเอง</li>
       <li data-i18n="lim4">เป็นค่าเฉลี่ยระยะยาว ปีจริงอาจต่างได้ราว ±5%</li>
-      <li data-i18n="lim5">รุ่นทดลอง เทียบกับ Global Solar Atlas แล้ว แต่ยังไม่ได้เทียบกับไฟที่ผลิตได้จริงจาก inverter</li>
+      <li data-i18n="lim5">เทียบกับ Global Solar Atlas แล้ว แต่ยังไม่ได้เทียบกับไฟที่ผลิตได้จริงจาก inverter</li>
     </ul>
   </div>
   <div>
@@ -454,14 +459,14 @@ html:not(.sr-house) #load>.wrap>:not(h2):not(.lead):not(.srgate):not(.pv-note),h
  <h3 style="margin:0 0 8px"><span class="th">ยืนยันตำแหน่งบ้าน</span><span class="en">Confirm your home's location</span></h3>
  <p style="margin:0 0 8px"><span class="th">บ้านอยู่ที่</span><span class="en">Home at</span> <b id="dlgWhere"></b></p>
  <ul style="margin:0 0 10px 18px;padding:0">
-  <li><span class="th">รุ่นทดลองนี้ใช้ได้ <b>1 เครื่องต่อ 1 บ้าน</b> ยืนยันแล้วเปลี่ยนตำแหน่งบ้านไม่ได้</span><span class="en">This Beta allows <b>one home per device</b>. Once confirmed, the location can't be changed.</span></li>
+  <li><span class="th">ลงทะเบียนใช้ได้กับ<b>บ้าน 1 หลัง</b> ยืนยันแล้วเปลี่ยนตำแหน่งบ้านไม่ได้</span><span class="en">Registration covers <b>one home</b>. Once confirmed, the location can't be changed.</span></li>
   <li><span class="th">ดูให้หมุดอยู่บนหลังคาบ้านจริง (วางพิกัดจาก Google Maps จะแม่นที่สุด)</span><span class="en">Make sure the pin is on your actual roof (coordinates pasted from Google Maps are the most accurate).</span></li>
   <li><span class="th">การยืนยันและข้อมูลที่กรอกเก็บไว้ในเบราว์เซอร์นี้เท่านั้น ไม่ได้ส่งไปไหน ถ้าใช้โหมดไม่ระบุตัวตน (incognito / private) ข้อมูลจะหายเมื่อปิดหน้าต่าง</span><span class="en">The confirmation and what you enter stay in this browser only and are not sent anywhere. In a private / incognito window they are lost when it closes.</span></li>
  </ul>
  <p class="warn" id="dlgPriv" hidden><span class="th">⚠ ดูเหมือนตอนนี้เปิดในโหมดไม่ระบุตัวตน ควรเปิดในหน้าต่างปกติก่อนยืนยัน</span><span class="en">⚠ This looks like a private / incognito window. Open the page in a normal window before confirming.</span></p>
  <div class="dlgbtn"><button value="cancel" class="sec"><span class="th">ยกเลิก</span><span class="en">Cancel</span></button><button value="ok" id="dlgOk"><span class="th">ยืนยัน ใช้บ้านนี้</span><span class="en">Confirm this home</span></button></div>
 </form></dialog>
-<footer class="band alt"><div class="wrap"><p class="sr" id="privNote" style="margin:0 0 12px;font-size:12.5px;font-weight:400;color:var(--mute);opacity:.85"><span class="th">ความเป็นส่วนตัว:</span><span class="en">Privacy:</span> <span class="th">ทุกอย่างคำนวณในเครื่องคุณ เว็บไม่มีเซิร์ฟเวอร์รับข้อมูล ไม่มีการส่งตำแหน่งบ้าน บิลค่าไฟ เลขมิเตอร์ หรือรูปมิเตอร์ออกไปไหน ระบบบันทึกข้อมูลการตั้งค่าไว้ในเบราว์เซอร์ของคุณ เพื่อจำค่าที่กรอก และล็อกสิทธิ์ 1 เครื่องต่อ 1 หลังคาเรือน โดยไม่ใช้คุกกี้ และไม่มีการส่งข้อมูลออกไปยังเซิร์ฟเวอร์ภายนอก ลบได้เองโดยล้างข้อมูลเว็บไซต์ในเบราว์เซอร์ · นับจำนวนผู้เข้าชมด้วย GoatCounter ซึ่งไม่ใช้คุกกี้ และไม่เก็บข้อมูลที่ระบุตัวคุณ</span><span class="en">Everything is calculated on your device. The site has no server that receives data; your location, bills, meter readings and meter photos are not sent anywhere. Settings are stored in your browser to remember what you entered and to lock the Beta to one home per device. No cookies are used and nothing is sent to an outside server. Clear the site's data in your browser to remove it. · Visits are counted with GoatCounter, which uses no cookies and keeps nothing that identifies you.</span></p><p class="contact" style="margin:0 0 10px;font-size:15px;color:var(--ink)"><span data-i18n="contact">ติดต่อ Solar Roof Assistant:</span> LINE: <a href="https://line.me/R/ti/p/@solarroofthai" target="_blank" rel="noopener" style="color:var(--blue)">@solarroofthai</a> · Messenger: <a href="https://m.me/61597258005306" target="_blank" rel="noopener" style="color:var(--blue)">Solar Roof Assistant</a></p><span data-i18n="credits">รุ่นทดลอง Beta V.01 · ข้อมูลแดด: NASA POWER (power.larc.nasa.gov) · เส้นเขตจังหวัด: แพ็กเกจ thai-provinces (MIT, ปรับให้เรียบ) · ค่าเทียบ: Global Solar Atlas 2.0 (World Bank / Solargis) · ฟอนต์ Kanit และ IBM Plex Sans Thai (SIL OFL) เก็บไว้ในเว็บเอง · ผลเป็นการประมาณการ ไม่ใช่การรับประกันผลผลิต</span></div></footer>
+<footer class="band alt"><div class="wrap"><p class="sr" id="privNote" style="margin:0 0 12px;font-size:12.5px;font-weight:400;color:var(--mute);opacity:.85"><span class="th">ความเป็นส่วนตัว:</span><span class="en">Privacy:</span> <span class="th">ทุกอย่างคำนวณในเครื่องคุณ เว็บไม่มีเซิร์ฟเวอร์รับข้อมูล ไม่มีการส่งตำแหน่งบ้าน บิลค่าไฟ เลขมิเตอร์ หรือรูปมิเตอร์ออกไปไหน ระบบบันทึกข้อมูลการตั้งค่าไว้ในเบราว์เซอร์ของคุณ เพื่อจำค่าที่กรอก และล็อกสิทธิ์ 1 เครื่องต่อ 1 หลังคาเรือน โดยไม่ใช้คุกกี้ และไม่มีการส่งข้อมูลออกไปยังเซิร์ฟเวอร์ภายนอก ลบได้เองโดยล้างข้อมูลเว็บไซต์ในเบราว์เซอร์ · นับจำนวนผู้เข้าชมด้วย GoatCounter ซึ่งไม่ใช้คุกกี้ และไม่เก็บข้อมูลที่ระบุตัวคุณ</span><span class="en">Everything is calculated on your device. The site has no server that receives data; your location, bills, meter readings and meter photos are not sent anywhere. Settings are stored in your browser to remember what you entered and to lock the Beta to one home per device. No cookies are used and nothing is sent to an outside server. Clear the site's data in your browser to remove it. · Visits are counted with GoatCounter, which uses no cookies and keeps nothing that identifies you.</span></p><p class="contact" style="margin:0 0 10px;font-size:15px;color:var(--ink)"><span data-i18n="contact">ติดต่อ Solar Roof Assistant:</span> LINE: <a href="https://line.me/R/ti/p/@solarroofthai" target="_blank" rel="noopener" style="color:var(--blue)">@solarroofthai</a> · Messenger: <a href="https://m.me/61597258005306" target="_blank" rel="noopener" style="color:var(--blue)">Solar Roof Assistant</a></p><span data-i18n="credits">Beta V.01 · ข้อมูลแดด: NASA POWER (power.larc.nasa.gov) · เส้นเขตจังหวัด: แพ็กเกจ thai-provinces (MIT, ปรับให้เรียบ) · เส้นเขตตำบล/อำเภอ: OCHA COD-AB (กรมแผนที่ทหาร) ผ่าน GeoThai (CC BY 3.0 IGO) · ค่าเทียบ: Global Solar Atlas 2.0 (World Bank / Solargis) · ฟอนต์ Kanit และ IBM Plex Sans Thai (SIL OFL) เก็บไว้ในเว็บเอง · ผลเป็นการประมาณการ ไม่ใช่การรับประกันผลผลิต</span></div></footer>
 
 <script>
 // PV yield engine (monthly climatology -> synthetic hourly -> tilted plane -> DC/AC). Shared by page and test.
@@ -543,13 +548,13 @@ how4:'<b>System losses</b> follow the table on the right, so the result is AC en
 limH:'Limitations',lim1:'<b>On-grid</b> systems only, no battery.',
 lim2:'<b>Inverter clipping is not modelled.</b> If the inverter is smaller than the total panel power, real output will be slightly lower.',
 lim3:'<b>Shading is not included</b> (trees, buildings or the roof itself). Owners need to judge this themselves.',
-lim4:'Long-term averages: an actual year can differ by about ±5%.',lim5:'Trial version: checked against Global Solar Atlas, not yet against real inverter output.',
+lim4:'Long-term averages: an actual year can differ by about ±5%.',lim5:'Checked against Global Solar Atlas, not yet against real inverter output.',
 gsaH:'Compared with Global Solar Atlas',
 gsaNote:'Global Solar Atlas (Solargis) PVOUT at each city’s optimum tilt, facing south, versus this page at the same tilt (read on 4 Dec 2026).',
 xCity:'City',xTilt:'Tilt',xThis:'This page',xDiff:'Diff.',
 gsaNote2:'This page reads slightly lower in most cities because it assumes roof-mounted (hotter) modules and 3% soiling.',
 lossH:'Loss assumptions',rptSum:'📄 Sample report: a real house (Bang Yai, Nonthaburi, 7.15 kWp) — tap to open',sample:'<b>Want a report like this for your house? Ask on LINE: <a href="https://line.me/R/ti/p/@solarroofthai" target="_blank" rel="noopener" style="color:var(--blue)">@solarroofthai</a></b>',method:'<b>How it is calculated:</b> monthly sun and temperature averages from NASA POWER, converted to sunlight on the panel for its direction and tilt, less average system losses. · <b>Compared with Global Solar Atlas</b> (World Bank / Solargis, free data) at 6 cities, south-facing at optimum tilt: this page differs from GSA by about <b>−5.7% to +2.9%</b>, mostly slightly lower (see the table below). · Results here are a preliminary estimate. <b>Questions about the calculation? Contact us on LINE: <a href="https://line.me/R/ti/p/@solarroofthai" target="_blank" rel="noopener" style="color:var(--blue)">@solarroofthai</a></b>',contact:'Contact Solar Roof Assistant:',
-credits:'Trial version (Beta V.01) · Sun data: NASA POWER (power.larc.nasa.gov) · Province borders: thai-provinces package (MIT, simplified) · Comparison: Global Solar Atlas 2.0 (World Bank / Solargis) · Fonts Kanit and IBM Plex Sans Thai (SIL OFL), served from this site · Results are estimates, not a guarantee of output.'};
+credits:'Beta V.01 · Sun data: NASA POWER (power.larc.nasa.gov) · Province borders: thai-provinces package (MIT, simplified) · Sub-district/district borders: OCHA COD-AB (Royal Thai Survey Department) via GeoThai (CC BY 3.0 IGO) · Comparison: Global Solar Atlas 2.0 (World Bank / Solargis) · Fonts Kanit and IBM Plex Sans Thai (SIL OFL), served from this site · Results are estimates, not a guarantee of output.'};
 let LANG='th';try{const s=localStorage.getItem('solarYieldLang');if(s==='th'||s==='en')LANG=s}catch(e){}
 const t=k=>T[LANG][k], pname=i=>LANG==='en'?PEN[i]:PROV[i][0];
 const dirName=b=>t('dn')[Math.round(((b%360)+360)%360/45)%8];
@@ -602,7 +607,7 @@ function calc(){
   if(!c){$('err').textContent=t('errOut');return}
   $('err').textContent='';
   $('prov').textContent=t('prov')(pname(st.pi));
-  $('where').textContent=st.lat.toFixed(4)+', '+st.lon.toFixed(4);
+  $('where').textContent=st.lat.toFixed(4)+', '+st.lon.toFixed(4);if(window.TBshow)TBshow();
   const mo=new Array(12).fill(0);let E=0,Wt=0;
   st.faces.forEach((f,i)=>{const kw=f.w/1000,y=PV.yearly(c,f.t,toAz(f.b)),e=y.sy*kw;E+=e;Wt+=f.w;y.monthly.forEach((m,j)=>mo[j]+=m*kw);
     const tr=$('faces').rows[i];tr.classList.toggle('off',!(f.w>0));tr.querySelector('.out').textContent=f.w>0?fmt(e):'–';tr.querySelector('.out').title=fmt(y.sy)+t('perKwp')});
@@ -870,7 +875,7 @@ function model(selfFrac,P){ // returns yearly rows + metrics for one self-use sh
  return{rows,cf,npv,irr:irr(cf),pb:payback(cf),inv0,eq}}
 function runFin(){
  opts();p3help();const base=roofE(),P={};if(!base||base.kwp<=0){['f_pb','f_irr','f_npv','f_inv'].forEach(i=>g(i).textContent='–');return}
- const miss=missing(),fm_=g('f_miss');fm_.hidden=!miss.length;fm_.innerHTML=miss.length?TT('⚠ กรอกข้อมูลอุปกรณ์และการเงินให้ครบทุกช่องก่อน ผลจึงจะแสดง (รุ่นทดลองไม่เดาค่าให้) ยังขาด: ','⚠ Fill in every equipment and finance field first; results appear only then (the Beta does not guess values). Still missing: ')+'<b>'+miss.map(labOf).join(' · ')+'</b>':'';
+ const miss=missing(),fm_=g('f_miss');fm_.hidden=!miss.length;fm_.innerHTML=miss.length?TT('⚠ กรอกข้อมูลอุปกรณ์และการเงินให้ครบทุกช่องก่อน ผลจึงจะแสดง (เว็บไม่เดาค่าให้) ยังขาด: ','⚠ Fill in every equipment and finance field first; results appear only then (the page does not guess values). Still missing: ')+'<b>'+miss.map(labOf).join(' · ')+'</b>':'';
  const L={...PV.LOSS,gamma:num('p3gam',-0.35)/100,inv:num('p3eta',97)/100};const eq=roofE(L),r=eq.E/base.E;
  Object.assign(P,{E:eq.E,tar:0,fee:0,sub:num('p3sub'),buy:g('p3buy').value==='1',bb:num('p3bb'),by:num('p3by'),bb2:num('p3bb2'),
   esc:num('p3esc'),om:num('p3om'),ome:num('p3ome'),dr:num('p3dr'),n:Math.round(num('p3n',25)),lp:num('p3lp'),li:num('p3li'),ln:Math.max(1,Math.round(num('p3ln',5))),
@@ -956,11 +961,48 @@ fe('fioSave').addEventListener('click',async()=>{if(window.SRLock&&!SRLock.locke
 fe('fioOpen').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
  let o;try{o=JSON.parse(await f.text());if(!o||o.app!=='solar-roof-th'||!o.location)throw 0}catch(err){fe('fioMsg').textContent=FT('เปิดไฟล์นี้ไม่ได้ ต้องเป็นไฟล์ที่บันทึกจากเว็บนี้','Could not open this file; it must be one saved from this page');return}
  if(window.SRLock){const la=+o.location.lat,lo=+o.location.lon;
-  if(SRLock.locked()){if(!SRLock.sameHouse(la,lo)){fe('fioMsg').textContent=FT('ไฟล์นี้เป็นของบ้านหลังอื่น เปิดไม่ได้ · รุ่นทดลองใช้ได้ 1 เครื่องต่อ 1 บ้าน','This file is for a different home and cannot be opened · the Beta allows one home per device');return}}
+  if(SRLock.locked()){if(!SRLock.sameHouse(la,lo)){fe('fioMsg').textContent=FT('ไฟล์นี้เป็นของบ้านหลังอื่น เปิดไม่ได้ · ลงทะเบียนใช้ได้กับบ้าน 1 หลัง','This file is for a different home and cannot be opened · registration covers one home');return}}
   else if(!(await SRLock.ask(la,lo))){fe('fioMsg').textContent=FT('ยังไม่ได้เปิดไฟล์ (ยังไม่ได้ยืนยันบ้าน)','File not opened (home not confirmed)');return}}
  try{const id=apply(o);fe('fioMsg').textContent=FT(`เปิดไฟล์แล้ว (รหัสรายงาน ${id}) แก้ไขต่อได้เลย แล้วกดบันทึกอีกครั้ง`,`File opened (report ID ${id}). Edit as you like, then save again`)}
  catch(err){fe('fioMsg').textContent=FT('เปิดไฟล์นี้ไม่ได้ ต้องเป็นไฟล์ที่บันทึกจากเว็บนี้','Could not open this file; it must be one saved from this page')}});
 window.__fio={collect,apply,repId};
+}
+
+// ---- Sub-district (ตำบล/แขวง) and district (อำเภอ/เขต) of the pin (16 Dec 2026) ----
+// Boundaries: tambon/index.json (province boxes) + tambon/<code>.json, same-site files fetched on demand.
+// Only the site's own files are downloaded; the location itself is never sent anywhere.
+// Source: OCHA COD-AB Thailand (Royal Thai Survey Department) via GeoThai/boundaries, CC BY 3.0 IGO.
+{
+const TB={idx:null,f:{},cur:null};let seq=0;
+const getJ=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
+function dec(F){if(!F||F._r)return F;F.t.forEach(t=>{const b=[1e12,1e12,-1e12,-1e12];
+ t[3]=t[3].map(e=>{const a=new Array(e.length);let x=e[0],y=e[1];a[0]=x;a[1]=y;for(let i=2;i<e.length;i+=2){x+=e[i];y+=e[i+1];a[i]=x;a[i+1]=y}
+  for(let i=0;i<a.length;i+=2){if(a[i]<b[0])b[0]=a[i];if(a[i+1]<b[1])b[1]=a[i+1];if(a[i]>b[2])b[2]=a[i];if(a[i+1]>b[3])b[3]=a[i+1]}return a});t[4]=b});F._r=1;return F}
+function inR(r,x,y){let c=false;for(let i=0,j=r.length-2;i<r.length;j=i,i+=2){const xi=r[i],yi=r[i+1],xj=r[j],yj=r[j+1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
+async function lookup(la,lo){
+ if(!TB.idx)TB.idx=await getJ('tambon/index.json');if(!TB.idx)return null;
+ const pad=.02,cs=Object.keys(TB.idx.b).filter(k=>{const b=TB.idx.b[k];return lo>=b[0]-pad&&lo<=b[2]+pad&&la>=b[1]-pad&&la<=b[3]+pad});
+ const fs=await Promise.all(cs.map(k=>TB.f[k]?Promise.resolve(TB.f[k]):getJ('tambon/'+k+'.json').then(F=>(TB.f[k]=dec(F)))));
+ let near=null,nd=1e18;
+ for(let n=0;n<cs.length;n++){const F=fs[n];if(!F)continue;const q=F.q,x=lo*q,y=la*q;
+  for(const t of F.t){const b=t[4];
+   if(x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3]){let c=false;for(const r of t[3])if(inR(r,x,y))c=!c;if(c)return{pc:cs[n],t:[t[0],t[1]],d:F.d[t[2]],p:F.p,la,lo}}
+   if(x>=b[0]-100&&x<=b[2]+100&&y>=b[1]-100&&y<=b[3]+100)for(const r of t[3])for(let i=0;i<r.length;i+=2){const d=(r[i]-x)**2+(r[i+1]-y)**2;if(d<nd){nd=d;near={pc:cs[n],t:[t[0],t[1]],d:F.d[t[2]],p:F.p,la,lo}}}}}
+ return nd<=100*100?near:null} // pin just off a simplified coastline/border: nearest sub-district within ~1 km
+const isEN=()=>document.documentElement.lang==='en';
+function txt(r){if(!r)return'';const bkk=r.pc==='10';
+ if(isEN())return[r.t[1],r.d[1]].filter(Boolean).join(', ');
+ return(r.t[0]?(bkk?'แขวง':'ต.')+r.t[0]+' ':'')+(bkk?r.d[0]:'อ.'+r.d[0])}
+function paint(){const w=document.getElementById('where');if(!w)return;const c=st.lat.toFixed(4)+', '+st.lon.toFixed(4);
+ const r=TB.cur&&TB.cur.la===st.lat&&TB.cur.lo===st.lon?TB.cur:null,s=txt(r);w.textContent=s?s+' · '+c:c;
+ if(r){const pv=document.getElementById('prov'),pn=isEN()?r.p[1]:r.p[0];if(pv&&st.pi>=0&&PROV[st.pi][0]!==r.p[0])pv.textContent=t('prov')(pn)}}
+window.TBshow=function(){const la=st.lat,lo=st.lon,my=++seq;paint();lookup(la,lo).then(r=>{if(my===seq){TB.cur=r;paint()}}).catch(()=>{})};
+// text for the home-confirm box/dialog: "ต.X อ.Y จ.Z" (falls back to the province from the page's own map)
+window.TBplace=async function(la,lo){let r=null;try{r=await lookup(la,lo)}catch(e){}
+ if(!r){const pi=provAt(la,lo);return pi>=0?t('prov')(pname(pi)):''}
+ return txt(r)+' '+(isEN()?r.p[1]:t('prov')(r.p[0]))};
+document.addEventListener('langchange',paint);
+TBshow();
 }
 
 // ---- Beta V.01: 1 device = 1 home lock (browser only; nothing is sent anywhere) ----
@@ -1004,8 +1046,9 @@ async function lock(lat,lon){const r={v:1,lat:Math.round(lat*1e5)/1e5,lon:Math.r
 async function guessPrivate(){try{if(navigator.storage&&navigator.storage.estimate){const q=(await navigator.storage.estimate()).quota||0;if(q&&q<250*1024*1024)return true}}catch(e){}return false}
 // --- confirm dialog
 const dlg=E('lockDlg');
-function ask(lat,lon){return new Promise(res=>{const pi=provAt(lat,lon);
- E('dlgWhere').textContent=(pi>=0?t('prov')(pname(pi))+' · ':'')+(+lat).toFixed(5)+', '+(+lon).toFixed(5);
+function ask(lat,lon){return new Promise(res=>{const pi=provAt(lat,lon),cc=(+lat).toFixed(5)+', '+(+lon).toFixed(5);
+ E('dlgWhere').textContent=(pi>=0?t('prov')(pname(pi))+' · ':'')+cc;
+ if(window.TBplace)TBplace(+lat,+lon).then(s=>{if(s)E('dlgWhere').textContent=s+' · '+cc});
  E('dlgPriv').hidden=!priv;
  const done=async v=>{dlg.removeEventListener('close',onC);if(v){await lock(lat,lon)}res(!!v)};
  const onC=()=>done(dlg.returnValue==='ok');dlg.addEventListener('close',onC);
@@ -1013,14 +1056,15 @@ function ask(lat,lon){return new Promise(res=>{const pi=provAt(lat,lon);
 // --- UI
 function ui(){const on=!!rec;document.documentElement.classList.toggle('sr-house',on);
  E('lockOff').hidden=on;E('lockOn').hidden=!on;E('loc').disabled=on;const go=document.querySelector('#f .go');if(go)go.disabled=on;
- if(on){const pi=provAt(rec.lat,rec.lon);E('lockWhere').textContent=(pi>=0?t('prov')(pname(pi))+' · ':'')+rec.lat.toFixed(5)+', '+rec.lon.toFixed(5);
+ if(on){const pi=provAt(rec.lat,rec.lon),cc=rec.lat.toFixed(5)+', '+rec.lon.toFixed(5),r0=rec;E('lockWhere').textContent=(pi>=0?t('prov')(pname(pi))+' · ':'')+cc;
+  if(window.TBplace)TBplace(rec.lat,rec.lon).then(s=>{if(s&&rec===r0)E('lockWhere').textContent=s+' · '+cc});
   E('lockAt').textContent=new Date(rec.at).toLocaleDateString(document.documentElement.lang==='en'?'en-GB':'th-TH',{day:'numeric',month:'short',year:'numeric'})}
  const w=[];if(priv)w.push(FT('⚠ ดูเหมือนเปิดในโหมดไม่ระบุตัวตน (incognito / private) ข้อมูลที่กรอกและการยืนยันบ้านจะหายเมื่อปิดหน้าต่าง ควรเปิดในหน้าต่างปกติ','⚠ This looks like a private / incognito window: what you enter and the home confirmation are lost when it closes. Use a normal window.'));
  if(on&&mismatch)w.push(FT('ข้อมูลยืนยันบ้านนี้ไม่ได้สร้างจากเบราว์เซอร์นี้ ยังใช้บ้านหลังเดิมต่อ','This home confirmation was not made in this browser; the same home stays locked.'));
  if(on&&stores===0)w.push(FT('เบราว์เซอร์นี้ไม่ให้เก็บข้อมูล การยืนยันบ้านจะหายเมื่อปิดหน้า','This browser does not allow storage; the confirmation is lost when the page closes.'));
  E('lockWarn').textContent=w.join(' ');E('lockWarn').hidden=!w.length;
  const b=E('lockBtn'),ready=st.pi>=0&&st.name==='';b.disabled=!ready;E('lockMsg').textContent=ready?'':FT('เลือกตำแหน่งบ้านก่อน: แตะแผนที่ หรือวางพิกัดแล้วกดคำนวณ','Pick your home first: tap the map, or paste coordinates and press Calculate')}
-const blockMsg=()=>{E('err').textContent=FT('รุ่นทดลอง: เครื่องนี้ใช้กับบ้านที่ยืนยันไว้แล้ว เปลี่ยนตำแหน่งบ้านไม่ได้','Beta: this device is set to the confirmed home; the location can\'t be changed')};
+const blockMsg=()=>{E('err').textContent=FT('ลงทะเบียนบ้านไว้แล้ว เปลี่ยนตำแหน่งบ้านไม่ได้','A home is already registered; the location can\'t be changed')};
 document.addEventListener('click',e=>{if(rec&&e.target.closest&&e.target.closest('#map')){e.stopImmediatePropagation();e.preventDefault();blockMsg()}},true);
 document.addEventListener('submit',e=>{if(rec&&e.target&&e.target.id==='f'){e.stopImmediatePropagation();e.preventDefault();blockMsg()}},true);
 E('lockBtn').addEventListener('click',()=>{if(rec)return;ask(st.lat,st.lon)});
