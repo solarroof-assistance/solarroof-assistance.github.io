@@ -579,6 +579,11 @@ const ringD=r=>'M'+r.map(([lo,la])=>px(lo).toFixed(1)+','+py(la).toFixed(1)).joi
 const provD=PROV.map(([n,rs])=>rs.map(ringD).join('')), outlineD=provD.join('');
 function inRing(r,x,y){let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const[xi,yi]=r[i],[xj,yj]=r[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
 const provAt=(la,lo)=>{for(let i=0;i<PROV.length;i++)if(PROV[i][1].some(r=>inRing(r,lo,la)))return i;return -1};
+// 16 Dec: a pin in a small gap between the simplified province outlines (e.g. Bangkok/Nonthaburi) or just off the coast
+// -> sub-district data if already loaded (tambon.js), else the nearest province within ~6 km
+function segD(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy;let u=l?((px-ax)*dx+(py-ay)*dy)/l:0;u=Math.max(0,Math.min(1,u));const x=ax+u*dx-px,y=ay+u*dy-py;return x*x+y*y}
+const provNear=(la,lo)=>{let i=provAt(la,lo);if(i>=0)return i;if(window.TBpi){i=TBpi(la,lo);if(i>=0)return i}
+ let b=-1,bd=.055*.055;PROV.forEach((p,k)=>p[1].forEach(r=>{for(let j=0,m=r.length-1;j<r.length;m=j++){const d=segD(lo,la,r[m][0],r[m][1],r[j][0],r[j][1]);if(d<bd){bd=d;b=k}}}));return b};
 const STOPS=[[0,[255,236,170]],[.35,[255,190,40]],[.7,[242,107,29]],[1,[176,40,24]]];
 function ramp(t){t=Math.max(0,Math.min(1,t));for(let i=1;i<STOPS.length;i++){if(t<=STOPS[i][0]){const[a,c]=STOPS[i-1],[b,d]=STOPS[i],u=(t-a)/(b-a);return'rgb('+c.map((x,j)=>Math.round(x+(d[j]-x)*u)).join(',')+')'}}}
 $('ramp').style.background='linear-gradient(90deg,'+STOPS.map(s=>ramp(s[0])+' '+s[0]*100+'%').join(',')+')';
@@ -602,9 +607,9 @@ function drawMap(){
   ${st.pi>=0?`<text x="${mx>MW-150?-14:14}" y="5" text-anchor="${mx>MW-150?'end':'start'}" class="plab">${pname(st.pi)}</text>`:''}</g>`;
 }
 function calc(){
-  st.pi=provAt(st.lat,st.lon);
+  st.pi=provNear(st.lat,st.lon);
   const c=st.pi>=0?PV.cellAt(PTS,st.lat,st.lon):null;
-  if(!c){$('err').textContent=t('errOut');return}
+  if(!c){$('err').textContent=t('errOut');if(st.pi<0&&window.TBtry)TBtry();return}
   $('err').textContent='';
   $('prov').textContent=t('prov')(pname(st.pi));
   $('where').textContent=st.lat.toFixed(4)+', '+st.lon.toFixed(4);if(window.TBshow)TBshow();
@@ -996,10 +1001,15 @@ function txt(r){if(!r)return'';const bkk=r.pc==='10';
 function paint(){const w=document.getElementById('where');if(!w)return;const c=st.lat.toFixed(4)+', '+st.lon.toFixed(4);
  const r=TB.cur&&TB.cur.la===st.lat&&TB.cur.lo===st.lon?TB.cur:null,s=txt(r);w.textContent=s?s+' · '+c:c;
  if(r){const pv=document.getElementById('prov'),pn=isEN()?r.p[1]:r.p[0];if(pv&&st.pi>=0&&PROV[st.pi][0]!==r.p[0])pv.textContent=t('prov')(pn)}}
+// province index from the sub-district found for exactly this pin (used by provNear when the outline test misses)
+window.TBpi=(la,lo)=>{const r=TB.cur;return r&&r.la===la&&r.lo===lo?PROV.findIndex(p=>p[0]===r.p[0]):-1};
+// pin rejected as outside Thailand: look it up once in the sub-district data; if found there, calculate again
+let tried='';window.TBtry=function(){const la=st.lat,lo=st.lon,k=la+','+lo;if(tried===k)return;tried=k;const my=++seq;
+ lookup(la,lo).then(r=>{if(my!==seq||!r||st.lat!==la||st.lon!==lo)return;TB.cur=r;if(PROV.some(p=>p[0]===r.p[0]))calc()}).catch(()=>{})};
 window.TBshow=function(){const la=st.lat,lo=st.lon,my=++seq;paint();lookup(la,lo).then(r=>{if(my===seq){TB.cur=r;paint()}}).catch(()=>{})};
 // text for the home-confirm box/dialog: "ต.X อ.Y จ.Z" (falls back to the province from the page's own map)
 window.TBplace=async function(la,lo){let r=null;try{r=await lookup(la,lo)}catch(e){}
- if(!r){const pi=provAt(la,lo);return pi>=0?t('prov')(pname(pi)):''}
+ if(!r){const pi=provNear(la,lo);return pi>=0?t('prov')(pname(pi)):''}
  return txt(r)+' '+(isEN()?r.p[1]:t('prov')(r.p[0]))};
 document.addEventListener('langchange',paint);
 TBshow();
@@ -1046,7 +1056,7 @@ async function lock(lat,lon){const r={v:1,lat:Math.round(lat*1e5)/1e5,lon:Math.r
 async function guessPrivate(){try{if(navigator.storage&&navigator.storage.estimate){const q=(await navigator.storage.estimate()).quota||0;if(q&&q<250*1024*1024)return true}}catch(e){}return false}
 // --- confirm dialog
 const dlg=E('lockDlg');
-function ask(lat,lon){return new Promise(res=>{const pi=provAt(lat,lon),cc=(+lat).toFixed(5)+', '+(+lon).toFixed(5);
+function ask(lat,lon){return new Promise(res=>{const pi=provNear(lat,lon),cc=(+lat).toFixed(5)+', '+(+lon).toFixed(5);
  E('dlgWhere').textContent=(pi>=0?t('prov')(pname(pi))+' · ':'')+cc;
  if(window.TBplace)TBplace(+lat,+lon).then(s=>{if(s)E('dlgWhere').textContent=s+' · '+cc});
  E('dlgPriv').hidden=!priv;
@@ -1056,7 +1066,7 @@ function ask(lat,lon){return new Promise(res=>{const pi=provAt(lat,lon),cc=(+lat
 // --- UI
 function ui(){const on=!!rec;document.documentElement.classList.toggle('sr-house',on);
  E('lockOff').hidden=on;E('lockOn').hidden=!on;E('loc').disabled=on;const go=document.querySelector('#f .go');if(go)go.disabled=on;
- if(on){const pi=provAt(rec.lat,rec.lon),cc=rec.lat.toFixed(5)+', '+rec.lon.toFixed(5),r0=rec;E('lockWhere').textContent=(pi>=0?t('prov')(pname(pi))+' · ':'')+cc;
+ if(on){const pi=provNear(rec.lat,rec.lon),cc=rec.lat.toFixed(5)+', '+rec.lon.toFixed(5),r0=rec;E('lockWhere').textContent=(pi>=0?t('prov')(pname(pi))+' · ':'')+cc;
   if(window.TBplace)TBplace(rec.lat,rec.lon).then(s=>{if(s&&rec===r0)E('lockWhere').textContent=s+' · '+cc});
   E('lockAt').textContent=new Date(rec.at).toLocaleDateString(document.documentElement.lang==='en'?'en-GB':'th-TH',{day:'numeric',month:'short',year:'numeric'})}
  const w=[];if(priv)w.push(FT('⚠ ดูเหมือนเปิดในโหมดไม่ระบุตัวตน (incognito / private) ข้อมูลที่กรอกและการยืนยันบ้านจะหายเมื่อปิดหน้าต่าง ควรเปิดในหน้าต่างปกติ','⚠ This looks like a private / incognito window: what you enter and the home confirmation are lost when it closes. Use a normal window.'));
