@@ -212,7 +212,8 @@ html[lang=th] .sr .en,html[lang=en] .sr .th{display:none}
 .srgate{margin:0 0 16px;padding:14px 16px;border:1.5px dashed var(--blue);border-radius:10px;background:color-mix(in srgb,var(--blue) 5%,transparent)}
 html.sr-house .srgate{display:none}
 /* before the home is confirmed: inputs open, results and charts hidden, 16 Dec */
-html:not(.sr-house) .lres>:not(.srgate):not(.srlog),html:not(.sr-house) .fin-out>:not(.srgate):not(.p3need){display:none!important}
+/* 21 Dec: open free, no lock -> rule dropped. To bring the gate back put it here again:
+   html:not(.sr-house) .lres>:not(.srgate):not(.srlog),html:not(.sr-house) .fin-out>:not(.srgate):not(.p3need){display:none!important} */
 .srlog{margin:16px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:14.5px}.srlog a{color:var(--blue)}
 #lockDlg{max-width:min(520px,92vw);border:0;border-radius:14px;padding:20px 22px;background:var(--bg);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.35)}
 #lockDlg::backdrop{background:rgba(0,0,0,.45)}#lockDlg li{font-size:14.5px}
@@ -245,13 +246,7 @@ html:not(.sr-house) .lres>:not(.srgate):not(.srlog),html:not(.sr-house) .fin-out
         <div class="row"><input id="loc" type="text" inputmode="decimal" data-i18n-ph="locPh" placeholder="เช่น 13.7563, 100.5018"><button class="go" type="submit" data-i18n="go">คำนวณ</button></div>
         <p class="err" id="err"></p>
       </form>
-      <div class="sr lockbox" id="lockBox">
-        <div id="lockOff"><p style="margin:0 0 8px"><b><span class="th">ลงทะเบียน ใช้ได้กับบ้าน 1 หลัง</span><span class="en">Register: one home</span></b></p>
-          <button type="button" id="lockBtn"><span class="th">ยืนยันว่านี่คือตำแหน่งบ้านของฉัน</span><span class="en">This is my home's location</span></button>
-          <p class="note" id="lockMsg" style="margin:6px 0 0"></p></div>
-        <p id="lockOn" hidden style="margin:0">🔒 <span class="th">ลงทะเบียนบ้านที่</span><span class="en">Registered home:</span> <b id="lockWhere"></b> <span class="th">(เมื่อ</span><span class="en">(confirmed</span> <span id="lockAt"></span>) <span class="th">เปลี่ยนตำแหน่งบ้านไม่ได้ ส่วนหลังคา 4 ด้านแก้ได้ตามปกติ</span><span class="en">The home location can't be changed; the 4 roof faces can still be edited.</span></p>
-        <p class="note warn" id="lockWarn" hidden></p>
-      </div>
+
       <div class="result" aria-live="polite">
         <div class="pname" id="prov">–</div>
         <div class="where" id="where">–</div>
@@ -310,8 +305,6 @@ html:not(.sr-house) .lres>:not(.srgate):not(.srlog),html:not(.sr-house) .fin-out
       </div>
     </div>
     <div class="lres">
-<div class="sr srgate"><p style="margin:0 0 8px">🔒 <span class="th">กรอกข้อมูลได้เลย ผลคำนวณและกราฟจะแสดงหลังยืนยันตำแหน่งบ้านในส่วนที่ 1</span><span class="en">You can fill this in now. Results and charts appear after you confirm your home's location in part 1.</span></p><button type="button" class="sec"><span class="th">ไปยืนยันตำแหน่งบ้าน</span><span class="en">Go to confirm my home</span></button></div>
-
       <div class="result" aria-live="polite" style="margin-top:0">
         <div id="conf"></div>
         <div><span class="big" id="scBig">–</span></div>
@@ -392,8 +385,6 @@ html:not(.sr-house) .lres>:not(.srgate):not(.srlog),html:not(.sr-house) .fin-out
     </details>
    </div>
    <div class="fin-out" aria-live="polite">
-<div class="sr srgate"><p style="margin:0 0 8px">🔒 <span class="th">กรอกข้อมูลได้เลย ผลคำนวณและกราฟจะแสดงหลังยืนยันตำแหน่งบ้านในส่วนที่ 1</span><span class="en">You can fill this in now. Results and charts appear after you confirm your home's location in part 1.</span></p><button type="button" class="sec"><span class="th">ไปยืนยันตำแหน่งบ้าน</span><span class="en">Go to confirm my home</span></button></div>
-
     <div class="fk"><div><b id="f_pb">–</b><span><span class="th">ปีคืนทุน</span><span class="en">payback (years)</span></span></div>
      <div><b id="f_irr">–</b><span>IRR</span></div>
      <div><b id="f_npv">–</b><span><span class="th">NPV (บาท)</span><span class="en">NPV (THB)</span></span></div>
@@ -421,7 +412,7 @@ html:not(.sr-house) .lres>:not(.srgate):not(.srlog),html:not(.sr-house) .fin-out
     </div>
     <div class="fio" id="fio">
      <h3><span class="th">เก็บข้อมูลที่กรอกไว้เป็นไฟล์</span><span class="en">Keep what you entered as a file</span></h3>
-     <p class="note" style="margin:0 0 8px"><span class="th">ไฟล์จะอยู่ในโฟลเดอร์ Downloads (ดาวน์โหลด) ของเครื่องคุณ เปิดกลับมาแก้ต่อได้ เปิดได้เฉพาะไฟล์ของบ้านที่ยืนยันไว้ในเครื่องนี้ ไฟล์มีตำแหน่งบ้านแบบละเอียด เก็บไว้เองอย่าส่งต่อ เว็บไม่ได้ส่งไฟล์นี้ไปไหน</span><span class="en">The file goes to your Downloads folder and can be opened again later to keep editing. Only files for the home confirmed on this device can be opened. It holds your exact home location, so keep it to yourself. The page does not send it anywhere.</span></p>
+     <p class="note" style="margin:0 0 8px"><span class="th">ไฟล์จะอยู่ในโฟลเดอร์ Downloads (ดาวน์โหลด) ของเครื่องคุณ เปิดกลับมาแก้ต่อได้ ไฟล์มีตำแหน่งบ้านแบบละเอียด เก็บไว้เองอย่าส่งต่อ เว็บไม่ได้ส่งไฟล์นี้ไปไหน</span><span class="en">The file goes to your Downloads folder and can be opened again later to keep editing. It holds your exact home location, so keep it to yourself. The page does not send it anywhere.</span></p>
      <div class="row"><button type="button" id="fioSave"><span class="th">บันทึกไฟล์ข้อมูล</span><span class="en">Save data file</span></button><input id="fioOpen" type="file" accept=".json,application/json" class="vh"><label class="pick sec" for="fioOpen"><span class="th">เปิดไฟล์ข้อมูล</span><span class="en">Open data file</span></label></div>
      <p class="note" id="fioMsg" aria-live="polite"></p>
     </div>
@@ -500,18 +491,8 @@ html:not(.sr-house) .lres>:not(.srgate):not(.srlog),html:not(.sr-house) .fin-out
     </ul>
   </div>
 </div></section>
-<dialog class="sr" id="lockDlg"><form method="dialog">
- <h3 style="margin:0 0 8px"><span class="th">ยืนยันตำแหน่งบ้าน</span><span class="en">Confirm your home's location</span></h3>
- <p style="margin:0 0 8px"><span class="th">บ้านอยู่ที่</span><span class="en">Home at</span> <b id="dlgWhere"></b></p>
- <ul style="margin:0 0 10px 18px;padding:0">
-  <li><span class="th">ลงทะเบียนใช้ได้กับ<b>บ้าน 1 หลัง</b> ยืนยันแล้วเปลี่ยนตำแหน่งบ้านไม่ได้</span><span class="en">Registration covers <b>one home</b>. Once confirmed, the location can't be changed.</span></li>
-  <li><span class="th">ดูให้หมุดอยู่บนหลังคาบ้านจริง (วางพิกัดจาก Google Maps จะแม่นที่สุด)</span><span class="en">Make sure the pin is on your actual roof (coordinates pasted from Google Maps are the most accurate).</span></li>
-  <li><span class="th">การยืนยันและข้อมูลที่กรอกเก็บไว้ในเบราว์เซอร์นี้เท่านั้น ไม่ได้ส่งไปไหน ถ้าใช้โหมดไม่ระบุตัวตน (incognito / private) ข้อมูลจะหายเมื่อปิดหน้าต่าง</span><span class="en">The confirmation and what you enter stay in this browser only and are not sent anywhere. In a private / incognito window they are lost when it closes.</span></li>
- </ul>
- <p class="warn" id="dlgPriv" hidden><span class="th">⚠ ดูเหมือนตอนนี้เปิดในโหมดไม่ระบุตัวตน ควรเปิดในหน้าต่างปกติก่อนยืนยัน</span><span class="en">⚠ This looks like a private / incognito window. Open the page in a normal window before confirming.</span></p>
- <div class="dlgbtn"><button value="cancel" class="sec"><span class="th">ยกเลิก</span><span class="en">Cancel</span></button><button value="ok" id="dlgOk"><span class="th">ยืนยัน ใช้บ้านนี้</span><span class="en">Confirm this home</span></button></div>
-</form></dialog>
-<footer class="band alt"><div class="wrap"><p class="sr" id="privNote" style="margin:0 0 12px;font-size:12.5px;font-weight:400;color:var(--mute);opacity:.85"><span class="th">ความเป็นส่วนตัว:</span><span class="en">Privacy:</span> <span class="th">ทุกอย่างคำนวณในเครื่องคุณ เว็บไม่มีเซิร์ฟเวอร์รับข้อมูล ไม่มีการส่งตำแหน่งบ้าน บิลค่าไฟ เลขมิเตอร์ หรือรูปมิเตอร์ออกไปไหน ระบบบันทึกข้อมูลการตั้งค่าไว้ในเบราว์เซอร์ของคุณ เพื่อจำค่าที่กรอก และล็อกสิทธิ์ 1 เครื่องต่อ 1 หลังคาเรือน โดยไม่ใช้คุกกี้ และไม่มีการส่งข้อมูลออกไปยังเซิร์ฟเวอร์ภายนอก ลบได้เองโดยล้างข้อมูลเว็บไซต์ในเบราว์เซอร์ · นับจำนวนผู้เข้าชมด้วย GoatCounter ซึ่งไม่ใช้คุกกี้ และไม่เก็บข้อมูลที่ระบุตัวคุณ</span><span class="en">Everything is calculated on your device. The site has no server that receives data; your location, bills, meter readings and meter photos are not sent anywhere. Settings are stored in your browser to remember what you entered and to lock the Beta to one home per device. No cookies are used and nothing is sent to an outside server. Clear the site's data in your browser to remove it. · Visits are counted with GoatCounter, which uses no cookies and keeps nothing that identifies you.</span></p><p class="contact" style="margin:0 0 10px;font-size:15px;color:var(--ink)"><span data-i18n="contact">ติดต่อ Solar Roof Assistant:</span> LINE: <a href="https://line.me/R/ti/p/@solarroofthai" target="_blank" rel="noopener" style="color:var(--blue)">@solarroofthai</a> · Messenger: <a href="https://m.me/61597258005306" target="_blank" rel="noopener" style="color:var(--blue)">Solar Roof Assistant</a></p><span data-i18n="credits">Beta V.01 · ข้อมูลแดด: NASA POWER (power.larc.nasa.gov) · เส้นเขตจังหวัด: แพ็กเกจ thai-provinces (MIT, ปรับให้เรียบ) · เส้นเขตตำบล/อำเภอ: OCHA COD-AB (กรมแผนที่ทหาร) ผ่าน GeoThai (CC BY 3.0 IGO) · ค่าเทียบ: Global Solar Atlas 2.0 (World Bank / Solargis) · ฟอนต์ Kanit และ IBM Plex Sans Thai (SIL OFL) เก็บไว้ในเว็บเอง · ผลเป็นการประมาณการ ไม่ใช่การรับประกันผลผลิต</span></div></footer>
+
+<footer class="band alt"><div class="wrap"><p class="sr" id="privNote" style="margin:0 0 12px;font-size:12.5px;font-weight:400;color:var(--mute);opacity:.85"><span class="th">ความเป็นส่วนตัว:</span><span class="en">Privacy:</span> <span class="th">ทุกอย่างคำนวณในเครื่องคุณ เว็บไม่มีเซิร์ฟเวอร์รับข้อมูล ไม่มีการส่งตำแหน่งบ้าน บิลค่าไฟ เลขมิเตอร์ หรือรูปมิเตอร์ออกไปไหน ระบบบันทึกข้อมูลการตั้งค่าไว้ในเบราว์เซอร์ของคุณ เพื่อจำค่าที่กรอก โดยไม่ใช้คุกกี้ และไม่มีการส่งข้อมูลออกไปยังเซิร์ฟเวอร์ภายนอก ลบได้เองโดยล้างข้อมูลเว็บไซต์ในเบราว์เซอร์ · นับจำนวนผู้เข้าชมด้วย GoatCounter ซึ่งไม่ใช้คุกกี้ และไม่เก็บข้อมูลที่ระบุตัวคุณ</span><span class="en">Everything is calculated on your device. The site has no server that receives data; your location, bills, meter readings and meter photos are not sent anywhere. Settings are stored in your browser to remember what you entered. No cookies are used and nothing is sent to an outside server. Clear the site's data in your browser to remove it. · Visits are counted with GoatCounter, which uses no cookies and keeps nothing that identifies you.</span></p><p class="contact" style="margin:0 0 10px;font-size:15px;color:var(--ink)"><span data-i18n="contact">ติดต่อ Solar Roof Assistant:</span> LINE: <a href="https://line.me/R/ti/p/@solarroofthai" target="_blank" rel="noopener" style="color:var(--blue)">@solarroofthai</a> · Messenger: <a href="https://m.me/61597258005306" target="_blank" rel="noopener" style="color:var(--blue)">Solar Roof Assistant</a></p><span data-i18n="credits">Beta V.01 · ข้อมูลแดด: NASA POWER (power.larc.nasa.gov) · เส้นเขตจังหวัด: แพ็กเกจ thai-provinces (MIT, ปรับให้เรียบ) · เส้นเขตตำบล/อำเภอ: OCHA COD-AB (กรมแผนที่ทหาร) ผ่าน GeoThai (CC BY 3.0 IGO) · ค่าเทียบ: Global Solar Atlas 2.0 (World Bank / Solargis) · ฟอนต์ Kanit และ IBM Plex Sans Thai (SIL OFL) เก็บไว้ในเว็บเอง · ผลเป็นการประมาณการ ไม่ใช่การรับประกันผลผลิต</span></div></footer>
 
 <script>
 // PV yield engine (monthly climatology -> synthetic hourly -> tilted plane -> DC/AC). Shared by page and test.
@@ -1059,80 +1040,6 @@ window.TBplace=async function(la,lo){let r=null;try{r=await lookup(la,lo)}catch(
  return txt(r)+' '+(isEN()?r.p[1]:t('prov')(r.p[0]))};
 document.addEventListener('langchange',paint);
 TBshow();
-}
-
-// ---- Beta V.01: 1 device = 1 home lock (browser only; nothing is sent anywhere) ----
-// Lock record {v,lat,lon,at,h} is kept in 3 places on this device: localStorage, IndexedDB and Cache Storage.
-// If one is cleared, it is copied back from the others (re-sync). No cookie: a cookie would travel to the web host with every request.
-// h = SHA-256 of app tag + location (5 dp) + stable device bits (time zone, OS, browser family). Screen size and language are NOT used (they change).
-// SR_ENT = what this build allows; the full version swaps this object (licence) without touching the rest.
-{
-const SR_ENT={build:'Beta V.01',houses:1,finance:true,pdf:false};
-window.SR_ENT=SR_ENT;
-const LK='solarHouseLock',DB='solarRoof',ST='kv',CN='solar-roof-lock',CU='./__solar_house_lock__';
-const TOL=50; // metres: an opened data file counts as the same home within this distance
-const FT=(th,en)=>document.documentElement.lang==='en'?en:th,E=id=>document.getElementById(id);
-function devBits(){const ua=navigator.userAgent||'';let os=(navigator.userAgentData&&navigator.userAgentData.platform)||'';
- if(!os)os=/Android/i.test(ua)?'Android':/iPhone|iPad|iPod/i.test(ua)?'iOS':/Mac OS X|Macintosh/i.test(ua)?'macOS':/Windows/i.test(ua)?'Windows':/CrOS/i.test(ua)?'ChromeOS':/Linux/i.test(ua)?'Linux':'other';
- const br=/Edg\//.test(ua)?'Edge':/OPR\//.test(ua)?'Opera':/SamsungBrowser/.test(ua)?'Samsung':/Firefox\//.test(ua)?'Firefox':/Chrome\//.test(ua)?'Chrome':/Safari\//.test(ua)?'Safari':'other';
- let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
- return tz+'|'+os+'|'+br}
-async function hashOf(lat,lon){const s='solar-roof-th|lock|v1|'+(+lat).toFixed(5)+'|'+(+lon).toFixed(5)+'|'+devBits();
- try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('')}
- catch(e){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return'f'+h.toString(16)}}
-const okRec=r=>r&&r.v===1&&isFinite(r.lat)&&isFinite(r.lon)&&typeof r.at==='string';
-// --- the 3 stores
-const lsGet=()=>{try{return JSON.parse(localStorage.getItem(LK)||'null')}catch(e){return null}};
-const lsPut=r=>{try{localStorage.setItem(LK,JSON.stringify(r));return true}catch(e){return false}};
-const idb=()=>new Promise((res,rej)=>{try{const q=indexedDB.open(DB,1);q.onupgradeneeded=()=>q.result.createObjectStore(ST);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}catch(e){rej(e)}});
-const idbGet=()=>idb().then(d=>new Promise(res=>{const q=d.transaction(ST).objectStore(ST).get(LK);q.onsuccess=()=>{res(q.result||null);d.close()};q.onerror=()=>{res(null);d.close()}})).catch(()=>null);
-const idbPut=r=>idb().then(d=>new Promise(res=>{const t=d.transaction(ST,'readwrite');t.objectStore(ST).put(r,LK);t.oncomplete=()=>{d.close();res(true)};t.onerror=()=>{d.close();res(false)}})).catch(()=>false);
-const cGet=()=>(window.caches?caches.open(CN).then(c=>c.match(CU)).then(m=>m?m.json():null):Promise.resolve(null)).catch(()=>null);
-const cPut=r=>(window.caches?caches.open(CN).then(c=>c.put(CU,new Response(JSON.stringify(r),{headers:{'content-type':'application/json'}}))).then(()=>true):Promise.resolve(false)).catch(()=>false);
-let rec=null,mismatch=false,stores=0,priv=false;
-const dist=(a,b,c,d)=>{const R=6371e3,r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.hypot(x,y)*R};
-async function writeAll(r){const ok=[lsPut(r),await idbPut(r),await cPut(r)];stores=ok.filter(Boolean).length;return stores}
-async function resync(){const all=[lsGet(),await idbGet(),await cGet()].filter(okRec);if(!all.length){if(rec){await writeAll(rec)}return}
- const v=[];for(const r of all)v.push({r,ok:(await hashOf(r.lat,r.lon))===r.h});
- const pick=(v.filter(x=>x.ok).length?v.filter(x=>x.ok):v).sort((a,b)=>a.r.at<b.r.at?-1:1)[0]; // oldest valid record wins
- const was=rec&&rec.h;rec=pick.r;mismatch=!pick.ok;await writeAll(rec);if(was!==rec.h){toHouse();}ui()}
-function toHouse(){if(!rec)return;if(Math.abs(st.lat-rec.lat)>1e-6||Math.abs(st.lon-rec.lon)>1e-6){st.lat=rec.lat;st.lon=rec.lon;st.name='';try{calc()}catch(e){}}}
-async function lock(lat,lon){const r={v:1,lat:Math.round(lat*1e5)/1e5,lon:Math.round(lon*1e5)/1e5,at:new Date().toISOString()};r.h=await hashOf(r.lat,r.lon);rec=r;mismatch=false;await writeAll(r);toHouse();ui();return r}
-// --- private / incognito guess (storage quota is small there); used only for a warning
-async function guessPrivate(){try{if(navigator.storage&&navigator.storage.estimate){const q=(await navigator.storage.estimate()).quota||0;if(q&&q<250*1024*1024)return true}}catch(e){}return false}
-// --- confirm dialog
-const dlg=E('lockDlg');
-function ask(lat,lon){return new Promise(res=>{const pi=provNear(lat,lon),cc=(+lat).toFixed(5)+', '+(+lon).toFixed(5);
- E('dlgWhere').textContent=(pi>=0?t('prov')(pname(pi))+' · ':'')+cc;
- if(window.TBplace)TBplace(+lat,+lon).then(s=>{if(s)E('dlgWhere').textContent=s+' · '+cc});
- E('dlgPriv').hidden=!priv;
- const done=async v=>{dlg.removeEventListener('close',onC);if(v){await lock(lat,lon)}res(!!v)};
- const onC=()=>done(dlg.returnValue==='ok');dlg.addEventListener('close',onC);
- if(typeof dlg.showModal==='function'){dlg.returnValue='';dlg.showModal()}else{dlg.removeEventListener('close',onC);res(false)}})}
-// --- UI
-function ui(){const on=!!rec;document.documentElement.classList.toggle('sr-house',on);
- E('lockOff').hidden=on;E('lockOn').hidden=!on;E('loc').disabled=on;const go=document.querySelector('#f .go');if(go)go.disabled=on;
- if(on){const pi=provNear(rec.lat,rec.lon),cc=rec.lat.toFixed(5)+', '+rec.lon.toFixed(5),r0=rec;E('lockWhere').textContent=(pi>=0?t('prov')(pname(pi))+' · ':'')+cc;
-  if(window.TBplace)TBplace(rec.lat,rec.lon).then(s=>{if(s&&rec===r0)E('lockWhere').textContent=s+' · '+cc});
-  E('lockAt').textContent=new Date(rec.at).toLocaleDateString(document.documentElement.lang==='en'?'en-GB':'th-TH',{day:'numeric',month:'short',year:'numeric'})}
- const w=[];if(priv)w.push(FT('⚠ ดูเหมือนเปิดในโหมดไม่ระบุตัวตน (incognito / private) ข้อมูลที่กรอกและการยืนยันบ้านจะหายเมื่อปิดหน้าต่าง ควรเปิดในหน้าต่างปกติ','⚠ This looks like a private / incognito window: what you enter and the home confirmation are lost when it closes. Use a normal window.'));
- if(on&&mismatch)w.push(FT('ข้อมูลยืนยันบ้านนี้ไม่ได้สร้างจากเบราว์เซอร์นี้ ยังใช้บ้านหลังเดิมต่อ','This home confirmation was not made in this browser; the same home stays locked.'));
- if(on&&stores===0)w.push(FT('เบราว์เซอร์นี้ไม่ให้เก็บข้อมูล การยืนยันบ้านจะหายเมื่อปิดหน้า','This browser does not allow storage; the confirmation is lost when the page closes.'));
- E('lockWarn').textContent=w.join(' ');E('lockWarn').hidden=!w.length;
- const b=E('lockBtn'),ready=st.pi>=0&&st.name==='';b.disabled=!ready;E('lockMsg').textContent=ready?'':FT('เลือกตำแหน่งบ้านก่อน: แตะแผนที่ หรือวางพิกัดแล้วกดคำนวณ','Pick your home first: tap the map, or paste coordinates and press Calculate')}
-const blockMsg=()=>{E('err').textContent=FT('ลงทะเบียนบ้านไว้แล้ว เปลี่ยนตำแหน่งบ้านไม่ได้','A home is already registered; the location can\'t be changed')};
-document.addEventListener('click',e=>{if(rec&&e.target.closest&&e.target.closest('#map')){e.stopImmediatePropagation();e.preventDefault();blockMsg()}},true);
-document.addEventListener('submit',e=>{if(rec&&e.target&&e.target.id==='f'){e.stopImmediatePropagation();e.preventDefault();blockMsg()}},true);
-E('lockBtn').addEventListener('click',()=>{if(rec)return;ask(st.lat,st.lon)});
-document.querySelectorAll('.srgate button').forEach(b=>b.addEventListener('click',()=>{E('lockBox').scrollIntoView({behavior:'smooth',block:'center'})}));
-document.addEventListener('langchange',ui);
-// after every calc (location may have changed before lock) refresh the button state
-const _calc=calc;calc=function(){const r=_calc.apply(this,arguments);try{ui()}catch(e){}return r};
-// start: synchronous read from localStorage so the page opens on the locked home, then check the other stores
-{const r=lsGet();if(okRec(r)){rec=r;st.lat=r.lat;st.lon=r.lon;st.name=''}}
-ui();
-guessPrivate().then(p=>{priv=p;ui()});resync().catch(()=>{});
-window.SRLock={locked:()=>!!rec,house:()=>rec&&{lat:rec.lat,lon:rec.lon,at:rec.at},sameHouse:(la,lo)=>!!rec&&dist(rec.lat,rec.lon,+la,+lo)<=TOL,ask};
 }
 
 applyLang();
