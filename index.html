@@ -231,6 +231,10 @@ html.sr-house .srgate{display:none}
 .p3 .keep{margin-top:16px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);font-size:14px}.p3 .keep p{margin:0}.p3 .keep p:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px}
 .p3 .keep #fioSave,.p3 .keep label{display:inline-flex;align-items:center;min-height:44px;width:auto;margin:0;padding:0;border:0;border-radius:0;background:none;color:var(--blue);font:inherit;font-weight:400;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .p3 .keep #fioOpen:focus-visible+label{outline:2px solid var(--blue);outline-offset:2px}
+/* part 3 = inputs only */
+.p3 .fgrid:has(#finCalc){grid-template-columns:minmax(0,1fr);gap:8px}
+@media(min-width:900px){.p3 .fgrid:has(#finCalc) .fg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.p3 .finok{margin:10px 0;font-weight:600}
 </style>
 
 <section class="band"><div class="wrap">
@@ -347,8 +351,8 @@ html.sr-house .srgate{display:none}
 </div></section>
 
 <section class="band p3" id="fin"><div class="wrap">
-  <h2 style="margin-top:14px"><span class="th">ติดแล้วคุ้มไหม: ขายไฟ ค่าไฟที่ประหยัด และระยะคืนทุน</span><span class="en">Is it worth it: export, bill savings and payback</span></h2>
-  <p class="lead" style="margin-top:0"><span class="th">เอาไฟที่หลังคาผลิตได้ (ส่วนที่ 1) มาเทียบกับไฟที่บ้านใช้ (ส่วนที่ 2) ดูว่าใช้เองได้เท่าไร เหลือขายเท่าไร แล้วคิดเงินให้ 25 ปี โดยนับว่าแผงผลิตไฟได้น้อยลงทุกปีด้วย</span><span class="en">Uses the roof output (part 1) and the household load (part 2) to split self-used and exported energy, then builds a 25-year cash flow including module degradation</span></p>
+  <h2 style="margin-top:14px"><span class="th">ข้อมูลอุปกรณ์และการเงิน สำหรับรายงานฉบับเต็ม</span><span class="en">Equipment and finance details, for the full report</span></h2>
+  <p class="lead" style="margin-top:0"><span class="th">กรอกส่วนนี้เมื่อต้องการสั่งรายงาน เราจะใช้คำนวณปีคืนทุน IRR NPV และกระแสเงินสดรายปีให้ในรายงาน หน้าเว็บไม่แสดงผลส่วนนี้ ถ้าอยากรู้แค่ไฟที่ผลิตได้และไฟที่ใช้เอง ดูส่วนที่ 1 และ 2 ก็พอ</span><span class="en">Fill this in if you want to order the report. We use it to work out payback, IRR, NPV and the yearly cash flow in your report; this page does not show those results. If you only want to know the solar output and how much you use yourself, parts 1 and 2 are enough.</span></p>
   <div class="fgrid">
    <div class="fin-in">
     <h3><span class="th">ข้อมูลพื้นฐาน</span><span class="en">Basic</span></h3>
@@ -394,14 +398,17 @@ html.sr-house .srgate{display:none}
      </div>
     </details>
    </div>
-   <div class="fin-out" aria-live="polite">
+   <div class="finstat" aria-live="polite">
+    <p class="p3need" id="f_miss" hidden></p>
+    <p class="p3need" id="f_need" hidden><span class="th">⚠ กรอกส่วนที่ 2 ให้ครบด้วย (บิลค่าไฟ และเลขมิเตอร์) รายงานต้องรู้ว่าบ้านใช้ไฟจริงเท่าไร</span><span class="en">⚠ Please complete part 2 too (bills and meter readings). The report needs the house's real usage.</span></p>
+    <p class="finok" id="f_ok" hidden></p>
+   </div>
+   <div id="finCalc" hidden>
     <div class="fk"><div><b id="f_pb">–</b><span><span class="th">ปีคืนทุน</span><span class="en">payback (years)</span></span></div>
      <div><b id="f_irr">–</b><span>IRR</span></div>
      <div><b id="f_npv">–</b><span><span class="th">NPV (บาท)</span><span class="en">NPV (THB)</span></span></div>
      <div><b id="f_inv">–</b><span><span class="th">เงินลงทุนสุทธิ (บาท)</span><span class="en">net investment (THB)</span></span></div></div>
     <details class="adv gl"><summary><span class="th">ตัวเลขเหล่านี้หมายถึงอะไร</span><span class="en">What these numbers mean</span></summary><div id="f_gl"></div></details>
-    <p class="p3need" id="f_miss" hidden></p>
-    <p class="p3need" id="f_need" hidden><span class="th">⚠ กรอกส่วนที่ 2 ให้ครบก่อน (บิลค่าไฟ และเลขมิเตอร์อย่างน้อย 2 ครั้ง) เว็บต้องรู้ว่าบ้านใช้ไฟจริงเท่าไร ถึงจะบอกได้ว่าคุ้มไหม</span><span class="en">⚠ Please complete part 2 first (bills and at least 2 meter readings). Part 3 needs the house's real usage from part 2 to work out the payback.</span></p>
     <div id="f_res">
     <p class="tarres" id="p3tarNote"></p>
     <p class="note" id="f_src"></p>
@@ -433,7 +440,7 @@ html.sr-house .srgate{display:none}
      <div class="keep"><p><b><span class="th">ยังไม่พร้อมสั่ง?</span><span class="en">Not ready to order?</span></b> <button type="button" id="fioSave"><span class="th">เก็บไว้กรอกต่อทีหลัง</span><span class="en">Save to continue later</span></button> <input id="fioOpen" type="file" accept=".json,application/json" class="vh"><label for="fioOpen"><span class="th">เปิดไฟล์เดิม</span><span class="en">Open a saved file</span></label></p>
       <p class="note" id="fioMsg" role="status" aria-live="polite"></p></div>
     </div>
-<div class="rptbox" style="margin:26px 0 0;padding-top:18px;border-top:1px solid var(--line)"><p style="margin:0 0 8px;font-weight:600"><span class="th">📄 ตัวอย่างรายงานฉบับเต็ม 10 หน้า: บ้านจริง (อ.บางใหญ่ จ.นนทบุรี, 7.15 kWp)</span><span class="en">📄 Full report sample, 10 pages: a real house (Bang Yai, Nonthaburi, 7.15 kWp)</span></p><p style="margin:0"><a href="report_sample_TH.pdf" target="_blank" rel="noopener" style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid var(--blue);color:var(--blue);text-decoration:none;font-weight:600;margin:0 8px 8px 0"><span class="th">เปิดตัวอย่างรายงาน (PDF ภาษาไทย)</span><span class="en">Open sample report (Thai PDF)</span></a><a href="report_sample_EN.pdf" target="_blank" rel="noopener" style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid var(--blue);color:var(--blue);text-decoration:none;font-weight:600;margin:0 8px 8px 0"><span class="th">เปิดตัวอย่างรายงาน (PDF ภาษาอังกฤษ)</span><span class="en">Open sample report (English PDF)</span></a></p><p style="margin:4px 0 0;font-weight:600"><a href="#ord" style="color:var(--blue)"><span class="th">สั่งรายงานฉบับเต็มของบ้านคุณ ราคา Early bird 199 บาท (ดูวิธีสั่งด้านบน)</span><span class="en">Order your home's full report, early bird price 199 THB (see the order box above)</span></a></p></div>
+<div class="rptbox" style="margin:26px 0 0;padding-top:18px;border-top:1px solid var(--line)"><p style="margin:0 0 8px;font-weight:600"><span class="th">📄 ตัวอย่างรายงานฉบับเต็ม 10 หน้า: บ้านจริง (อ.บางใหญ่ จ.นนทบุรี, 7.15 kWp)</span><span class="en">📄 Full report sample, 10 pages: a real house (Bang Yai, Nonthaburi, 7.15 kWp)</span></p><p style="margin:0"><a href="report_sample_TH.pdf" target="_blank" rel="noopener" style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid var(--blue);color:var(--blue);text-decoration:none;font-weight:600;margin:0 8px 8px 0"><span class="th">เปิดตัวอย่างรายงาน (PDF ภาษาไทย)</span><span class="en">Open sample report (Thai PDF)</span></a><a href="report_sample_EN.pdf" target="_blank" rel="noopener" style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid var(--blue);color:var(--blue);text-decoration:none;font-weight:600;margin:0 8px 8px 0"><span class="th">เปิดตัวอย่างรายงาน (PDF ภาษาอังกฤษ)</span><span class="en">Open sample report (English PDF)</span></a></p></div>
 
 </div></section>
 
@@ -875,7 +882,7 @@ p3om:['ค่าล้างแผงและตรวจเช็คระบ�
 p3ome:['ปรับตามอัตราเงินเฟ้อ เช่น 3% ต่อปี','Follows inflation, e.g. 3% a year'],
 p3dr:['ถ้าเอาเงินก้อนนี้ไปฝากธนาคารหรือซื้อพันธบัตร จะได้ดอกเบี้ยปีละกี่ % ใช้คิด NPV','The yearly interest this money would earn in a bank or bonds instead; used for NPV'],
 p3n:['คิดเงินกี่ปี แผงส่วนใหญ่รับประกันกำลังไฟราว 25–30 ปี','How many years to count; most panels have a 25–30 year power warranty'],
-p3lp:['ถ้ากู้เงินมาติด ใส่ว่ากู้กี่ % ของเงินลงทุน เว็บจะคิดค่างวดให้ ไม่กู้ใส่ 0','If you borrow to pay for it, the % of the cost you borrow; the repayments are worked out for you. No loan: enter 0'],
+p3lp:['ถ้ากู้เงินมาติด ใส่ว่ากู้กี่ % ของเงินลงทุน รายงานจะคิดค่างวดให้ ไม่กู้ใส่ 0','If you borrow to pay for it, the % of the cost you borrow; the repayments are worked out for you. No loan: enter 0'],
 p3li:['ดอกเบี้ยเงินกู้ต่อปี','Loan interest per year'],p3ln:['ผ่อนกี่ปี','How many years to repay']};
 const P3GLOSS=[
 ['ปีคืนทุน','Payback','กี่ปีที่เงินค่าไฟที่ประหยัดได้บวกเงินขายไฟ จะเท่ากับเงินที่จ่ายไปตอนติดตั้ง','How many years until the savings plus power sales add up to what you paid'],
@@ -923,8 +930,8 @@ function model(selfFrac,P){ // returns yearly rows + metrics for one self-use sh
  const dr=P.dr/100,npv=cf.reduce((a,x,i)=>a+x/Math.pow(1+dr,i),0);
  return{rows,cf,npv,irr:irr(cf),pb:payback(cf),inv0,eq}}
 function runFin(){
- opts();p3help();const base=roofE(),P={};if(!base||base.kwp<=0){['f_pb','f_irr','f_npv','f_inv'].forEach(i=>g(i).textContent='–');return}
- const miss=missing(),fm_=g('f_miss');fm_.hidden=!miss.length;fm_.innerHTML=miss.length?TT('⚠ กรอกข้อมูลอุปกรณ์และการเงินให้ครบทุกช่องก่อน ผลจึงจะแสดง (เว็บไม่เดาค่าให้) ยังขาด: ','⚠ Fill in every equipment and finance field first; results appear only then (the page does not guess values). Still missing: ')+'<b>'+miss.map(labOf).join(' · ')+'</b>':'';
+ opts();p3help();const base=roofE(),P={};if(!base||base.kwp<=0){['f_pb','f_irr','f_npv','f_inv'].forEach(i=>g(i).textContent='–');window.P3=null;window.SRReady&&SRReady();return}
+ const miss=missing(),fm_=g('f_miss');fm_.hidden=!miss.length;fm_.innerHTML=miss.length?TT(`ถ้าจะสั่งรายงาน กรอกให้ครบทุกช่อง (เราไม่เดาค่าให้) ยังขาด ${miss.length} ช่อง: `,`To order the report, fill in every field (we do not guess values). ${miss.length} still missing: `)+'<b>'+miss.map(labOf).join(' · ')+'</b>':'';
  const L={...PV.LOSS,gamma:num('p3gam',-0.35)/100,inv:num('p3eta',97)/100};const eq=roofE(L),r=eq.E/base.E;
  Object.assign(P,{E:eq.E,tar:0,fee:0,sub:num('p3sub'),buy:g('p3buy').value==='1',bb:num('p3bb'),by:num('p3by'),bb2:num('p3bb2'),
   esc:num('p3esc'),om:num('p3om'),ome:num('p3ome'),dr:num('p3dr'),n:Math.round(num('p3n',25)),lp:num('p3lp'),li:num('p3li'),ln:Math.max(1,Math.round(num('p3ln',5))),
@@ -934,7 +941,7 @@ function runFin(){
  g('f_need').hidden=!!(R&&R.lo&&R.lo.Y.pv>0);
  if(R&&R.lo&&R.lo.Y.pv>0){fr=[R.lo.Y.use/R.lo.Y.pv,R.hi.Y.use/R.hi.Y.pv].sort((a,b)=>a-b);loadY=R.lo.Y.load;
   src=TT(`ส่วนที่ใช้เอง ${fm(fr[0]*100)}–${fm(fr[1]*100)}% จากส่วนที่ 2 · ไฟที่ใช้ทั้งปี ${fm(loadY)} kWh`,`Self-use ${fm(fr[0]*100)}–${fm(fr[1]*100)}% from part 2 · annual load ${fm(loadY)} kWh`)}
- if(!R||!(R.lo&&R.lo.Y.pv>0)||miss.length){g('f_res').hidden=true;['f_pb','f_irr','f_npv'].forEach(i=>g(i).textContent='–');g('f_inv').textContent='–';g('p3tarNote').textContent='';window.P3=null;return}
+ if(!R||!(R.lo&&R.lo.Y.pv>0)||miss.length){g('f_res').hidden=true;['f_pb','f_irr','f_npv'].forEach(i=>g(i).textContent='–');g('f_inv').textContent='–';g('p3tarNote').textContent='';window.P3=null;window.SRReady&&SRReady();return}
  g('f_res').hidden=false;
  const tou=g('p3tt').value==='tou',mAvg=loadY>0?loadY/12:0;let why;
  if(tou){P.tar=TOU_BLEND;why=TT('มิเตอร์ TOU: เฉลี่ยช่วง On-Peak จันทร์–ศุกร์ 09–22 น. และ Off-Peak วันหยุด รวม Ft และ VAT ตรวจกับประกาศการไฟฟ้า','TOU meter: average of weekday on-peak (09–22 h) and weekend off-peak, incl. Ft and VAT; check your utility notice')}
@@ -965,7 +972,7 @@ function runFin(){
   if(i%5===0)s+=`<text x="${x0+i*bw+bw/2}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--mute)">${i}</text>`});
  g('f_cum').innerHTML=s;
  g('f_cf').tBodies[0].innerHTML=rows.map(x=>`<tr><td>${x.y}</td><td class="n">${fm(x.pv)}</td><td class="n">${fm(x.self)}</td><td class="n">${fm(x.exp)}</td><td class="n">${fm(x.sav)}</td><td class="n">${fm(x.sale)}</td><td class="n">${fm(-x.cost)}</td><td class="n">${fm(x.net)}</td><td class="n">${fm(x.cum)}</td></tr>`).join('');
- window.P3={mid,A,B,fr,P,kwp:base.kwp,ratio:r,loadY}}
+ window.P3={mid,A,B,fr,P,kwp:base.kwp,ratio:r,loadY};window.SRReady&&SRReady()}
 window.runFin=runFin;
 g('fin').addEventListener('input',e=>{if(e.target.closest('input,select'))runFin()});
 g('fin').addEventListener('change',e=>{if(e.target.closest('input,select'))runFin()});
@@ -992,7 +999,7 @@ function collect(){const la=r5(st.lat),lo=r5(st.lon),id=repId(st.lat,st.lon),bm=
   bills:bm.map(({m})=>{const d=new Date(),y=d.getFullYear()-(m>=d.getMonth()?1:0);return{month:y+'-'+String(m+1).padStart(2,'0'),kwh:ld.bills[m]===null||ld.bills[m]===''||ld.bills[m]===undefined?null:+ld.bills[m]}}),
   readings:sortedReads().map(r=>({time:r.t,kwh:+r.v})),
   part3:p3,
-  check:{yield_kwh:+(fe('sy')?.textContent||'').replace(/,/g,'')||null,selfuse:P2?[r2(P2.lo.Y.use/P2.lo.Y.pv),r2(P2.hi.Y.use/P2.hi.Y.pv)]:null,payback:R?[R.A.pb,R.B.pb]:null}}}
+  check:{yield_kwh:+(fe('sy')?.textContent||'').replace(/,/g,'')||null,selfuse:P2?[r2(P2.lo.Y.use/P2.lo.Y.pv),r2(P2.hi.Y.use/P2.hi.Y.pv)]:null,payback:R&&!window.SROrder?[R.A.pb,R.B.pb]:null}}}
 function apply(o){if(!o||o.app!=='solar-roof-th'||!o.location||!Array.isArray(o.roof)||o.roof.length!==4)throw new Error('bad');
  const la=+o.location.lat,lo=+o.location.lon;if(!(la>4&&la<22&&lo>95&&lo<107))throw new Error('loc');
  st.lat=la;st.lon=lo;st.name='';st.faces=o.roof.map(f=>({b:((+f.bearing%360)+360)%360,w:Math.max(0,+f.watt||0),t:Math.max(0,Math.min(90,+f.tilt||0))}));
@@ -1071,7 +1078,7 @@ oe('ordMeter').addEventListener('input',e=>{e.target.value=e.target.value.replac
 const stop=(f,id)=>{oe('ordNext').hidden=true;say(f,true);if(id)oe(id).focus()};
 oe('ordSave').addEventListener('click',async()=>{
  const days=new Set(ld.reads.map(r=>r.t.slice(0,10))),we=[...days].some(d=>[0,6].includes(new Date(d+'T12:00').getDay()));
- if(!window.P3)return stop(()=>OT('ยังกรอกไม่ครบ กรอกส่วนที่ 1, 2 และ 3 จนเห็นผลคืนทุนก่อน','Not complete yet: fill in parts 1, 2 and 3 until you see the payback result'));
+ if(!window.P3)return stop(()=>OT('ยังกรอกไม่ครบ ดูช่องที่ยังขาดในข้อความเหนือกล่องนี้','Not complete yet: see what is still missing in the note above this box'));
  if(days.size<7||!we)return stop(()=>OT(`ยังจดมิเตอร์ไม่พอ ต้องมีอย่างน้อย 7 วัน และมีวันเสาร์หรืออาทิตย์ด้วย (ตอนนี้มี ${days.size} วัน)`,`Not enough meter readings: at least 7 days including a Saturday or Sunday (now ${days.size})`));
  const m=oe('ordMeter').value;
  if(!/^\d{4}$/.test(m))return stop(()=>OT('ใส่เลขมิเตอร์ 4 ตัวท้ายให้ครบ','Enter the last 4 digits of the meter number'),'ordMeter');
@@ -1081,6 +1088,9 @@ oe('ordSave').addEventListener('click',async()=>{
  const name=await window.__fio.saveFile(o);
  if(!name)return stop(()=>OT('ยังไม่ได้บันทึกไฟล์ ลองกดอีกครั้ง','The file was not saved; please try again'));
  say(()=>OT(`บันทึกแล้ว: ${name} อยู่ในโฟลเดอร์ Downloads (ดาวน์โหลด) ของเครื่องคุณ`,`Saved: ${name} in your Downloads folder`));oe('ordNext').hidden=false;oe('fioMsg').textContent=''});
+// line under the part-3 inputs: ready to order, or part 1 still empty (missing fields and part 2 have their own lines)
+window.SRReady=()=>{const e=oe('f_ok');if(!e)return;const no1=!st.faces.some(f=>f.w>0)||st.pi<0;e.hidden=!window.P3&&!no1;e.textContent=no1?OT('⚠ ใส่ตำแหน่งบ้านและขนาดแผงในส่วนที่ 1 ก่อน','⚠ Enter the home location and panel size in part 1 first'):OT('✓ กรอกครบแล้ว สั่งรายงานได้ที่กล่องด้านล่าง','✓ All filled in. You can order the report in the box below')};
+SRReady();
 // opening an earlier file brings back the meter digits and language; consent is asked again for every new file
 window.SROrder={clear(){oe('ordNext').hidden=true;say(null)},restore(o){oe('ordMeter').value=/^\d{4}$/.test(o.meter4||'')?o.meter4:'';const l=document.querySelector(`input[name=ordLang][value="${o.report_lang==='en'?'en':'th'}"]`);if(l)l.checked=true;oe('ordOk').checked=false;oe('ordNext').hidden=true;say(null)}};
 }
