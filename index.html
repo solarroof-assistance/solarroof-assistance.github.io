@@ -228,6 +228,9 @@ html.sr-house .srgate{display:none}
 .p3 .ordok{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:13.5px;line-height:1.6}.p3 .ordok label{display:block;margin:0;width:auto;font-size:inherit;font-weight:400;color:var(--ink)}.p3 .ordok ul{margin:6px 0 0;padding-left:18px}
 .p3 #ordSave{min-height:44px;padding:8px 18px;border-radius:999px;background:var(--sun);color:#fff;font:inherit;font-weight:600;border:0;cursor:pointer}
 .p3 #ordMsg.warn{color:#b4530a;font-weight:600}.p3 #ordNext{margin:8px 0 0;font-weight:600}.p3 #ordNext a{color:var(--blue)}
+.p3 .keep{margin-top:16px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);font-size:14px}.p3 .keep p{margin:0}.p3 .keep p:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px}
+.p3 .keep #fioSave,.p3 .keep label{display:inline-flex;align-items:center;min-height:44px;width:auto;margin:0;padding:0;border:0;border-radius:0;background:none;color:var(--blue);font:inherit;font-weight:400;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.p3 .keep #fioOpen:focus-visible+label{outline:2px solid var(--blue);outline-offset:2px}
 </style>
 
 <section class="band"><div class="wrap">
@@ -413,13 +416,7 @@ html.sr-house .srgate{display:none}
    </div>
   </div>
   <p class="note" style="margin-top:14px"><span class="th">ที่มา: ค่าไฟ บ้านอยู่อาศัยหน่วยที่ 401 ขึ้นไป 4.3583 บาท + Ft 16.23 สตางค์ (ก.ย.–ธ.ค. 2569) + VAT 7% = 4.84 บาท/หน่วย, หน่วยที่ 201–400 = 4.62 · TOU บ้านอยู่อาศัย (อัตรา 1.2.2 ของ กฟภ.) On-Peak 5.7982 / Off-Peak 2.6369 บาท + Ft + VAT (ยังไม่ได้ยืนยันว่าเปลี่ยนในรอบ ก.ย. 2569 หรือไม่) · รับซื้อไฟ 2.20 บาท 20 ปี ตามมติ กพช. (รอ กกพ. ออกระเบียบ) · อุดหนุนตามที่จ่ายจริง ไม่เกิน 75,000 บาท ระบบ 3–10 kWp ลงทะเบียนถึง 31 มี.ค. 70 (โซลาร์ภาคประชาชน, MEA/PEA) · ราคาติดตั้งตลาดราว 25,000–30,000 บาท/kWp · ข้อมูลเหล่านี้เปลี่ยนได้ ตรวจกับการไฟฟ้าก่อนตัดสินใจ</span><span class="en">Sources: residential tariff above 400 kWh 4.3583 THB + Ft 16.23 satang (Sep–Dec 2026) + 7% VAT = 4.84 THB/kWh; 201–400 kWh = 4.62 · residential TOU (PEA rate 1.2.2) on-peak 5.7982 / off-peak 2.6369 THB + Ft + VAT (not yet confirmed whether it changed in Sep 2026) · buyback 2.20 THB for 20 years per NEPC resolution (ERC regulation pending) · subsidy up to 75,000 THB (actual cost) for 3–10 kWp, registration until 31 Mar 2027 (People's Solar, MEA/PEA) · market installed price about 25,000–30,000 THB/kWp · these change; check with your utility before deciding</span></p>
-    <div class="fio" id="fio">
-     <h3><span class="th">เก็บข้อมูลที่กรอกไว้เป็นไฟล์</span><span class="en">Keep what you entered as a file</span></h3>
-     <p class="note" style="margin:0 0 8px"><span class="th">ไฟล์จะอยู่ในโฟลเดอร์ Downloads (ดาวน์โหลด) ของเครื่องคุณ เปิดกลับมาแก้ต่อได้ ไฟล์มีตำแหน่งบ้านแบบละเอียด เก็บไว้เองอย่าส่งต่อ เว็บไม่ได้ส่งไฟล์นี้ไปไหน</span><span class="en">The file goes to your Downloads folder and can be opened again later to keep editing. It holds your exact home location, so keep it to yourself. The page does not send it anywhere.</span></p>
-     <div class="row"><button type="button" id="fioSave"><span class="th">บันทึกไฟล์ข้อมูล</span><span class="en">Save data file</span></button><input id="fioOpen" type="file" accept=".json,application/json" class="vh"><label class="pick sec" for="fioOpen"><span class="th">เปิดไฟล์ข้อมูล</span><span class="en">Open data file</span></label></div>
-     <p class="note" id="fioMsg" aria-live="polite"></p>
-    </div>
-    <div class="fio ord" id="ord">
+    <div class="fio ord" id="ord"><span id="fio"></span>
      <h3><span class="th">สั่งรายงานฉบับเต็มของบ้านคุณ · 199 บาท</span><span class="en">Order your home's full report · 199 THB</span></h3>
      <p style="margin:0 0 8px;font-weight:600;color:var(--sun)"><span class="th">Early bird 20 บ้านแรก 199 บาท หลังจากนั้น 299 บาท นับตามลำดับการโอนเงิน</span><span class="en">Early bird: 199 THB for the first 20 homes, then 299 THB, counted in order of payment</span></p>
      <p class="note" style="margin:0 0 10px"><span class="th">ราคาต่อบ้าน 1 หลัง จ่ายครั้งเดียว · แก้ข้อมูลฟรี 2 ครั้งภายใน 30 วัน โดยตำแหน่งบ้านและเลขมิเตอร์ต้องเป็นชุดเดิม · ยังไม่ต้องโอนเงินตอนนี้ เราตรวจไฟล์ให้ก่อน</span><span class="en">Per home, paid once · 2 free corrections within 30 days, for the same home location and meter number · No payment yet: we check your file first</span></p>
@@ -433,6 +430,8 @@ html.sr-house .srgate{display:none}
      <div class="row"><button type="button" id="ordSave"><span class="th">บันทึกไฟล์สำหรับสั่งรายงาน</span><span class="en">Save order file</span></button></div>
      <p class="note" id="ordMsg" role="status" aria-live="polite"></p>
      <p id="ordNext" hidden><span class="th">ขั้นต่อไป: ส่งไฟล์นี้ทาง</span><span class="en">Next: send this file on</span> <a href="https://line.me/R/ti/p/@solarroofthai" target="_blank" rel="noopener">LINE @solarroofthai</a> <span class="th">เราจะตรวจไฟล์แล้วแจ้งวิธีโอนเงิน</span><span class="en">We check the file, then tell you how to pay.</span></p>
+     <div class="keep"><p><b><span class="th">ยังไม่พร้อมสั่ง?</span><span class="en">Not ready to order?</span></b> <button type="button" id="fioSave"><span class="th">เก็บไว้กรอกต่อทีหลัง</span><span class="en">Save to continue later</span></button> <input id="fioOpen" type="file" accept=".json,application/json" class="vh"><label for="fioOpen"><span class="th">เปิดไฟล์เดิม</span><span class="en">Open a saved file</span></label></p>
+      <p class="note" id="fioMsg" role="status" aria-live="polite"></p></div>
     </div>
 <div class="rptbox" style="margin:26px 0 0;padding-top:18px;border-top:1px solid var(--line)"><p style="margin:0 0 8px;font-weight:600"><span class="th">📄 ตัวอย่างรายงานฉบับเต็ม 10 หน้า: บ้านจริง (อ.บางใหญ่ จ.นนทบุรี, 7.15 kWp)</span><span class="en">📄 Full report sample, 10 pages: a real house (Bang Yai, Nonthaburi, 7.15 kWp)</span></p><p style="margin:0"><a href="report_sample_TH.pdf" target="_blank" rel="noopener" style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid var(--blue);color:var(--blue);text-decoration:none;font-weight:600;margin:0 8px 8px 0"><span class="th">เปิดตัวอย่างรายงาน (PDF ภาษาไทย)</span><span class="en">Open sample report (Thai PDF)</span></a><a href="report_sample_EN.pdf" target="_blank" rel="noopener" style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid var(--blue);color:var(--blue);text-decoration:none;font-weight:600;margin:0 8px 8px 0"><span class="th">เปิดตัวอย่างรายงาน (PDF ภาษาอังกฤษ)</span><span class="en">Open sample report (English PDF)</span></a></p><p style="margin:4px 0 0;font-weight:600"><a href="#ord" style="color:var(--blue)"><span class="th">สั่งรายงานฉบับเต็มของบ้านคุณ ราคา Early bird 199 บาท (ดูวิธีสั่งด้านบน)</span><span class="en">Order your home's full report, early bird price 199 THB (see the order box above)</span></a></p></div>
 
@@ -1003,10 +1002,11 @@ function apply(o){if(!o||o.app!=='solar-roof-th'||!o.location||!Array.isArray(o.
  try{localStorage.setItem('solarYieldFaces2',JSON.stringify(st.faces));localStorage.setItem('solarYieldLoc',JSON.stringify({lat:st.lat,lon:st.lon,name:''}));localStorage.setItem('solarLoadBills',JSON.stringify(ld.bills));localStorage.setItem('solarLoadReads',JSON.stringify(ld.reads))}catch(e){}
  if(o.id&&o.rev)setRev(o.id,+o.rev);if(window.SROrder)SROrder.restore(o);renderFaces();calc();return o.id+(o.rev?' rev.'+o.rev:'')}
 let dlNS;const dlP=(window.claude&&typeof window.claude.use==='function')?Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),5000))]).then(x=>dlNS=x).catch(()=>dlNS=null):Promise.resolve(dlNS=null);
-fe('fioSave').addEventListener('click',async()=>{if(window.SRLock&&!SRLock.locked()){fe('fioMsg').textContent=FT('ยืนยันตำแหน่งบ้านในส่วนที่ 1 ก่อน','Confirm your home location in part 1 first');return}const name=await saveFile(collect());
- fe('fioMsg').textContent=name?FT(`บันทึกแล้ว: ${name} อยู่ในโฟลเดอร์ Downloads (ดาวน์โหลด) ของเครื่องคุณ`,`Saved: ${name} in your Downloads folder`):FT('ยังไม่ได้บันทึกไฟล์ ลองกดอีกครั้ง','The file was not saved; please try again')});
+fe('fioSave').addEventListener('click',async()=>{if(window.SRLock&&!SRLock.locked()){fe('fioMsg').textContent=FT('ยืนยันตำแหน่งบ้านในส่วนที่ 1 ก่อน','Confirm your home location in part 1 first');return}const name=await saveFile(collect());if(window.SROrder)SROrder.clear();
+ fe('fioMsg').textContent=name?FT(`บันทึกแล้ว: ${name} อยู่ในโฟลเดอร์ Downloads (ดาวน์โหลด) ของเครื่องคุณ`+(window.SROrder?' · เก็บไว้เอง ไฟล์นี้ยังใช้สั่งรายงานไม่ได้ ต้องกดปุ่มสีส้มด้านบน':''),`Saved: ${name} in your Downloads folder`+(window.SROrder?' · Keep it for yourself. It cannot be used to order; use the orange button above for that':'')):FT('ยังไม่ได้บันทึกไฟล์ ลองกดอีกครั้ง','The file was not saved; please try again')});
 // returns the file name, or null if the save was refused
-async function saveFile(o){const name=`SolarRoof_${o.id}_rev.${o.rev}.json`,txt=JSON.stringify(o,null,1);
+// a save-for-later file is named _draft so it is not mistaken for an order file
+async function saveFile(o){const name=`SolarRoof_${o.id}_rev.${o.rev}${window.SROrder&&!o.order?'_draft':''}.json`,txt=JSON.stringify(o,null,1);
  if(dlNS===undefined)await dlP;
  if(dlNS){try{await dlNS.save({filename:name,data:txt});setRev(o.id,o.rev);return name}catch(err){return null}}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);setRev(o.id,o.rev);return name}
@@ -1015,7 +1015,7 @@ fe('fioOpen').addEventListener('change',async e=>{const f=e.target.files[0];e.ta
  if(window.SRLock){const la=+o.location.lat,lo=+o.location.lon;
   if(SRLock.locked()){if(!SRLock.sameHouse(la,lo)){fe('fioMsg').textContent=FT('ไฟล์นี้เป็นของบ้านหลังอื่น เปิดไม่ได้ · ลงทะเบียนใช้ได้กับบ้าน 1 หลัง','This file is for a different home and cannot be opened · registration covers one home');return}}
   else if(!(await SRLock.ask(la,lo))){fe('fioMsg').textContent=FT('ยังไม่ได้เปิดไฟล์ (ยังไม่ได้ยืนยันบ้าน)','File not opened (home not confirmed)');return}}
- try{const id=apply(o);fe('fioMsg').textContent=FT(`เปิดไฟล์แล้ว (รหัสรายงาน ${id}) แก้ไขต่อได้เลย แล้วกดบันทึกอีกครั้ง`,`File opened (report ID ${id}). Edit as you like, then save again`)}
+ try{const id=apply(o);fe('fioMsg').textContent=FT(`เปิดไฟล์แล้ว (รหัสรายงาน ${id}) แก้ไขต่อได้เลย`+(window.SROrder?' พร้อมสั่งเมื่อไรให้กดปุ่มสีส้มด้านบน':' แล้วกดบันทึกอีกครั้ง'),`File opened (report ID ${id}). Edit as you like`+(window.SROrder?'; when ready to order, use the orange button above':', then save again'))}
  catch(err){fe('fioMsg').textContent=FT('เปิดไฟล์นี้ไม่ได้ ต้องเป็นไฟล์ที่บันทึกจากเว็บนี้','Could not open this file; it must be one saved from this page')}});
 window.__fio={collect,apply,repId,saveFile};
 }
@@ -1080,9 +1080,9 @@ oe('ordSave').addEventListener('click',async()=>{
  o.order={type:'full',price:199};o.meter4=m;o.report_lang=document.querySelector('input[name=ordLang]:checked').value;o.consent={given:true,time:new Date().toISOString(),text:'v6'};
  const name=await window.__fio.saveFile(o);
  if(!name)return stop(()=>OT('ยังไม่ได้บันทึกไฟล์ ลองกดอีกครั้ง','The file was not saved; please try again'));
- say(()=>OT(`บันทึกแล้ว: ${name} อยู่ในโฟลเดอร์ Downloads (ดาวน์โหลด) ของเครื่องคุณ`,`Saved: ${name} in your Downloads folder`));oe('ordNext').hidden=false});
+ say(()=>OT(`บันทึกแล้ว: ${name} อยู่ในโฟลเดอร์ Downloads (ดาวน์โหลด) ของเครื่องคุณ`,`Saved: ${name} in your Downloads folder`));oe('ordNext').hidden=false;oe('fioMsg').textContent=''});
 // opening an earlier file brings back the meter digits and language; consent is asked again for every new file
-window.SROrder={restore(o){oe('ordMeter').value=/^\d{4}$/.test(o.meter4||'')?o.meter4:'';const l=document.querySelector(`input[name=ordLang][value="${o.report_lang==='en'?'en':'th'}"]`);if(l)l.checked=true;oe('ordOk').checked=false;oe('ordNext').hidden=true;say(null)}};
+window.SROrder={clear(){oe('ordNext').hidden=true;say(null)},restore(o){oe('ordMeter').value=/^\d{4}$/.test(o.meter4||'')?o.meter4:'';const l=document.querySelector(`input[name=ordLang][value="${o.report_lang==='en'?'en':'th'}"]`);if(l)l.checked=true;oe('ordOk').checked=false;oe('ordNext').hidden=true;say(null)}};
 }
 
 applyLang();
