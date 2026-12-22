@@ -180,6 +180,8 @@ html[lang=th] .p3 .en,html[lang=en] .p3 .th{display:none}
 .p3 .fg input[type=checkbox]{width:20px;height:20px}
 .p3 details.adv{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
 .p3 details.adv>summary{cursor:pointer;font-weight:600;color:var(--blue);margin-bottom:10px}
+.p3 .insbox{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.p3 .insbox ul{margin:0 0 12px;padding-left:20px;font-size:14px;line-height:1.6;color:var(--ink)}.p3 .insbox li{margin:3px 0}.p3 .insbox .note{margin:8px 0 0}
 .p3 .fin-out{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .p3 .fk{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .p3 .fk>div{background:var(--sunbg);border-radius:10px;padding:10px 12px}
@@ -399,6 +401,16 @@ html.sr-house .srgate{display:none}
       <label><span class="th">ระยะกู้ (ปี)</span><span class="en">Loan term (years)</span><input id="p3ln" type="number" step="1" min="1" max="30"></label>
      </div>
     </details>
+    <div class="insbox" id="insBox">
+     <h3><span class="th">ติดโซลาร์แล้ว อย่าลืมเช็กประกันอัคคีภัยบ้าน</span><span class="en">Going solar? Check your home fire insurance</span></h3>
+     <ul>
+      <li><span class="th">ควรแจ้งบริษัทประกันภัยเดิม (ถ้ามี)</span><span class="en">Tell your current insurer (if you have one)</span></li>
+      <li><span class="th">เช็กว่าทุนประกันยังพอกับมูลค่าบ้านที่เพิ่มขึ้น</span><span class="en">Check that the sum insured still covers the higher value of the house</span></li>
+      <li><span class="th">เก็บใบเสร็จ เอกสารติดตั้ง และรูปถ่ายงานติดตั้ง ไว้ใช้ตอนเคลม</span><span class="en">Keep receipts, installation papers and photos of the installation for any claim</span></li>
+     </ul>
+     <div class="fg"><label><span class="th">เบี้ยประกันอัคคีภัยที่เพิ่มขึ้นต่อปี (บาท) ไม่บังคับ</span><span class="en">Extra fire-insurance premium per year (THB), optional</span><input id="p3ins" type="number" step="100" min="0"></label></div>
+     <p class="note"><span class="th">ความคุ้มครองขึ้นอยู่กับแต่ละบริษัท</span><span class="en">Cover depends on each insurer</span></p>
+    </div>
    </div>
    <div class="finstat" aria-live="polite">
     <p class="p3need" id="f_miss" hidden></p>
@@ -882,6 +894,7 @@ p3esc:['ค่าไฟน่าจะขึ้นปีละกี่ % ไม
 p3bb2:['หมดสัญญาแล้วไม่รู้ว่าการไฟฟ้าจะยังรับซื้อไหม ใส่ 0 ตัวเลขจะได้ไม่ดูดีเกินจริง','Nobody knows if the utility will still buy after the contract ends. Enter 0 so the result doesn\'t look better than it is'],
 p3om:['ค่าล้างแผงและตรวจเช็คระบบต่อปี','Yearly cost of cleaning the panels and checking the system'],
 p3ome:['ปรับตามอัตราเงินเฟ้อ เช่น 3% ต่อปี','Follows inflation, e.g. 3% a year'],
+p3ins:['ใส่เฉพาะส่วนที่เพิ่มขึ้นเพราะติดโซลาร์ ไม่ใช่เบี้ยทั้งกรมธรรม์ ถ้าไม่เพิ่มหรือยังไม่รู้ เว้นว่างได้ คิดเท่ากันทุกปี','Only the part added because of solar, not the whole premium. Leave empty if there is none or you don\'t know yet. Counted as the same amount every year'],
 p3dr:['ถ้าเอาเงินก้อนนี้ไปฝากธนาคารหรือซื้อพันธบัตร จะได้ดอกเบี้ยปีละกี่ % ใช้คิด NPV','The yearly interest this money would earn in a bank or bonds instead; used for NPV'],
 p3n:['คิดเงินกี่ปี แผงส่วนใหญ่รับประกันกำลังไฟราว 25–30 ปี','How many years to count; most panels have a 25–30 year power warranty'],
 p3lp:['ถ้ากู้เงินมาติด ใส่ว่ากู้กี่ % ของเงินลงทุน รายงานจะคิดค่างวดให้ ไม่กู้ใส่ 0','If you borrow to pay for it, the % of the cost you borrow; the repayments are worked out for you. No loan: enter 0'],
@@ -908,7 +921,7 @@ const fm=(x,d=0)=>(+x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFr
 const CH=['','— เลือก —','— choose —'];
 const SEL={p3ut:[CH,['MEA','กฟน. MEA','MEA'],['PEA','กฟภ. PEA','PEA']],p3tt:[CH,['n','ปกติ (อัตราก้าวหน้า)','Normal (progressive)'],['tou','TOU','TOU']],p3ph:[CH,['1','1 เฟส','Single-phase'],['3','3 เฟส','Three-phase']],p3buy:[CH,['1','เข้า','Yes'],['0','ไม่เข้า','No']],p3mt:[CH,...['Mono PERC','TOPCon','HJT','Back contact (HPBC / ABC)','Poly'].map(x=>[x,x,x])]};
 // Beta V.01: every finance field starts empty and must be filled (no defaults). Examples shown as placeholders only.
-const EX={p3cost:'150000',p3sub:'75000',p3bb:'2.20',p3by:'20',p3esc:'0',p3bb2:'0',p3om:'3000',p3ome:'3',p3dr:'4',p3n:'25',p3lp:'0',p3li:'5',p3ln:'5',p3mod:'LONGi LR8-66HVD-650M',p3wp:'650',p3imp:'15.86',p3gam:'-0.26',p3d1:'1',p3da:'0.35',p3inv:'Huawei SUN2000-5KTL-L1',p3kw:'5',p3eta:'97.8',p3nm:'2',p3ia:'12.5'};
+const EX={p3cost:'150000',p3sub:'75000',p3bb:'2.20',p3by:'20',p3esc:'0',p3bb2:'0',p3om:'3000',p3ome:'3',p3ins:'500',p3dr:'4',p3n:'25',p3lp:'0',p3li:'5',p3ln:'5',p3mod:'LONGi LR8-66HVD-650M',p3wp:'650',p3imp:'15.86',p3gam:'-0.26',p3d1:'1',p3da:'0.35',p3inv:'Huawei SUN2000-5KTL-L1',p3kw:'5',p3eta:'97.8',p3nm:'2',p3ia:'12.5'};
 function opts(){for(const id in SEL){const s=g(id),v=s.value;s.innerHTML=SEL[id].map(([k,th,en])=>`<option value="${k}">${TT(th,en)}</option>`).join('');s.value=v===undefined?'':v}
  for(const id in EX){const el=g(id);if(el)el.placeholder=TT('เช่น ','e.g. ')+EX[id]}}
 const EQ=['p3mod','p3mt','p3wp','p3imp','p3gam','p3d1','p3da','p3inv','p3kw','p3eta','p3nm','p3ia'];
@@ -927,7 +940,7 @@ function model(selfFrac,P){ // returns yearly rows + metrics for one self-use sh
  for(let y=1;y<=P.n;y++){const dg=(1-P.d1/100)*Math.pow(1-P.da/100,y-1)/(1-PV.LOSS.lid);
   const pv=P.E*dg,self=Math.min(pv*selfFrac,P.load>0?P.load:Infinity),exp=P.buy?pv-self:0;
   const tar=P.tar*Math.pow(1+P.esc/100,y-1),bb=y<=P.by?P.bb:P.bb2;
-  const sav=self*tar,sale=exp*bb,cost=P.om*Math.pow(1+P.ome/100,y-1)+(y<=P.ln?pay:0);
+  const sav=self*tar,sale=exp*bb,cost=P.om*Math.pow(1+P.ome/100,y-1)+P.ins+(y<=P.ln?pay:0);
   const net=sav+sale-cost;cum+=net;cf.push(net);rows.push({y,pv,self,exp,sav,sale,cost,net,cum})}
  const dr=P.dr/100,npv=cf.reduce((a,x,i)=>a+x/Math.pow(1+dr,i),0);
  return{rows,cf,npv,irr:irr(cf),pb:payback(cf),inv0,eq}}
@@ -936,7 +949,7 @@ function runFin(){
  const miss=missing(),fm_=g('f_miss');fm_.hidden=!miss.length;fm_.innerHTML=miss.length?TT(`ถ้าจะสั่งรายงาน กรอกให้ครบทุกช่อง (เราไม่เดาค่าให้) ยังขาด ${miss.length} ช่อง: `,`To order the report, fill in every field (we do not guess values). ${miss.length} still missing: `)+'<b>'+miss.map(labOf).join(' · ')+'</b>':'';
  const L={...PV.LOSS,gamma:num('p3gam',-0.35)/100,inv:num('p3eta',97)/100};const eq=roofE(L),r=eq.E/base.E;
  Object.assign(P,{E:eq.E,tar:0,fee:0,sub:num('p3sub'),buy:g('p3buy').value==='1',bb:num('p3bb'),by:num('p3by'),bb2:num('p3bb2'),
-  esc:num('p3esc'),om:num('p3om'),ome:num('p3ome'),dr:num('p3dr'),n:Math.round(num('p3n',25)),lp:num('p3lp'),li:num('p3li'),ln:Math.max(1,Math.round(num('p3ln',5))),
+  esc:num('p3esc'),om:num('p3om'),ome:num('p3ome'),ins:Math.max(0,num('p3ins')),dr:num('p3dr'),n:Math.round(num('p3n',25)),lp:num('p3lp'),li:num('p3li'),ln:Math.max(1,Math.round(num('p3ln',5))),
   d1:num('p3d1'),da:num('p3da')});
  P.cost=num('p3cost');
  const R=window.P2;let fr,src,loadY=0;
@@ -958,7 +971,7 @@ function runFin(){
  g('f_src').textContent=src+' · '+TT(`ไฟที่ผลิตได้ปีแรกกับอุปกรณ์นี้ ${fm(mid.rows[0].pv)} kWh (${r>=1?'+':''}${fm((r-1)*100,1)}% จากส่วนที่ 1)`,`Year-1 output with this equipment ${fm(mid.rows[0].pv)} kWh (${r>=1?'+':''}${fm((r-1)*100,1)}% vs part 1)`);
  const y1=mid.rows[0],imp=loadY>0?loadY-y1.self:null;
  g('f_y1').tBodies[0].innerHTML=[[TT('ไฟที่ผลิตได้','PV output'),y1.pv,null],[TT('ใช้เองในบ้าน (ค่าไฟที่ประหยัด)','Used at home (bill saving)'),y1.self,y1.sav],[TT('ขายให้การไฟฟ้า','Sold to the utility'),y1.exp,y1.sale],
-  ...(imp!==null?[[TT('ยังต้องซื้อจากการไฟฟ้า','Still bought from the grid'),imp,null]]:[]),[TT('รวมเงินที่ได้ปีแรก','Total benefit, year 1'),null,y1.sav+y1.sale],[TT('หักค่าดูแลรักษา','Less O&M'),null,-y1.cost],[TT('เงินสุทธิปีแรก','Net, year 1'),null,y1.net]]
+  ...(imp!==null?[[TT('ยังต้องซื้อจากการไฟฟ้า','Still bought from the grid'),imp,null]]:[]),[TT('รวมเงินที่ได้ปีแรก','Total benefit, year 1'),null,y1.sav+y1.sale],[P.ins>0?TT('หักค่าดูแลรักษาและเบี้ยประกัน','Less O&M and insurance'):TT('หักค่าดูแลรักษา','Less O&M'),null,-y1.cost],[TT('เงินสุทธิปีแรก','Net, year 1'),null,y1.net]]
   .map(([a,k,b])=>`<tr><td>${a}</td><td class="n">${k===null?'':fm(k)}</td><td class="n">${b===null?'':fm(b)}</td></tr>`).join('');
  const kw=num('p3kw',5),wp=num('p3wp',650),nm=Math.max(1,num('p3nm',2)),ia=num('p3ia',0),im=num('p3imp',0),ph=g('p3ph').value,ch=[];
  const nmod=base.kwp*1000/wp;ch.push([true,TT(`กำลังแผงรวม ${fm(base.kwp,2)} kWp ≈ ${fm(nmod,Number.isInteger(+nmod.toFixed(2))?0:1)} แผง × ${fm(wp)} W · DC/AC ${fm(base.kwp/kw,2)}`,`Array ${fm(base.kwp,2)} kWp ≈ ${fm(nmod,Number.isInteger(+nmod.toFixed(2))?0:1)} modules × ${fm(wp)} W · DC/AC ${fm(base.kwp/kw,2)}`)]);
@@ -986,7 +999,7 @@ window.__sample=(lat,lon,faces,avg)=>{st.lat=lat;st.lon=lon;st.faces=faces;rende
 
 // ---- save / open data file for a paid report (JSON, numbers only; stays on the customer's device) ----
 {
-const FIO_V=1,P3F=['p3ut','p3tt','p3ph','p3cost','p3sub','p3buy','p3bb','p3by','p3mod','p3mt','p3wp','p3imp','p3gam','p3d1','p3da','p3inv','p3kw','p3eta','p3nm','p3ia','p3esc','p3bb2','p3om','p3ome','p3dr','p3n','p3lp','p3li','p3ln'];
+const FIO_V=1,P3F=['p3ut','p3tt','p3ph','p3cost','p3sub','p3buy','p3bb','p3by','p3mod','p3mt','p3wp','p3imp','p3gam','p3d1','p3da','p3inv','p3kw','p3eta','p3nm','p3ia','p3esc','p3bb2','p3om','p3ome','p3ins','p3dr','p3n','p3lp','p3li','p3ln'];
 const r2=x=>Math.round(x*100)/100,r5=x=>Math.round(x*1e5)/1e5; // exact location stored; report ID from 2 dp so small map moves keep the same ID
 const REVK='solarFileRev',getRev=id=>{try{return(JSON.parse(localStorage.getItem(REVK)||'{}')[id])||0}catch(e){return 0}},setRev=(id,n)=>{try{const o=JSON.parse(localStorage.getItem(REVK)||'{}');o[id]=Math.max(o[id]||0,n);localStorage.setItem(REVK,JSON.stringify(o))}catch(e){}};
 const repId=(la,lo)=>{let h=2166136261;for(const ch of la.toFixed(2)+','+lo.toFixed(2)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return'SR-'+h.toString(36).toUpperCase().padStart(7,'0').slice(-7)};
@@ -1007,7 +1020,7 @@ function apply(o){if(!o||o.app!=='solar-roof-th'||!o.location||!Array.isArray(o.
  st.lat=la;st.lon=lo;st.name='';st.faces=o.roof.map(f=>({b:((+f.bearing%360)+360)%360,w:Math.max(0,+f.watt||0),t:Math.max(0,Math.min(90,+f.tilt||0))}));
  ld.bills=new Array(12).fill(null);(o.bills||[]).forEach(b=>{const m=+String(b.month).slice(5,7)-1;if(m>=0&&m<12)ld.bills[m]=b.kwh===null||!isFinite(+b.kwh)?null:+b.kwh});
  ld.reads=(o.readings||[]).filter(r=>typeof r.time==='string'&&isFinite(+r.kwh)).map(r=>({t:r.time.slice(0,16),v:+r.kwh}));ld.sample=false;fe('pics').innerHTML='';
- const p3=o.part3||{};P3F.forEach(id=>{const el=fe(id);if(!el||!(id in p3))return;const v=p3[id];if(el.type==='checkbox')el.checked=!!v;else if(el.tagName==='SELECT'&&typeof v==='boolean')el.value=v?'1':'0';else el.value=v});
+ const p3=o.part3||{};fe('p3ins').value='';P3F.forEach(id=>{const el=fe(id);if(!el||!(id in p3))return;const v=p3[id];if(el.type==='checkbox')el.checked=!!v;else if(el.tagName==='SELECT'&&typeof v==='boolean')el.value=v?'1':'0';else el.value=v});
  try{localStorage.setItem('solarYieldFaces2',JSON.stringify(st.faces));localStorage.setItem('solarYieldLoc',JSON.stringify({lat:st.lat,lon:st.lon,name:''}));localStorage.setItem('solarLoadBills',JSON.stringify(ld.bills));localStorage.setItem('solarLoadReads',JSON.stringify(ld.reads))}catch(e){}
  if(o.id&&o.rev)setRev(o.id,+o.rev);if(window.SROrder)SROrder.restore(o);renderFaces();calc();return o.id+(o.rev?' rev.'+o.rev:'')}
 let dlNS;const dlP=(window.claude&&typeof window.claude.use==='function')?Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),5000))]).then(x=>dlNS=x).catch(()=>dlNS=null):Promise.resolve(dlNS=null);
