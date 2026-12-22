@@ -65,7 +65,7 @@ button:hover{border-color:var(--sun)}
 button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .go{background:var(--sun);color:#fff;border-color:var(--sun);font-weight:600}
-.err{color:#c0262d;font-size:14px;margin:6px 0 0;min-height:1.2em}
+.err{color:light-dark(#c0262d,#ff8f8f);font-size:14px;margin:6px 0 0;min-height:1.2em}
 .result{margin-top:16px;background:var(--sunbg);border-radius:14px;padding:18px 18px 16px}
 .where{font-size:14px;color:var(--mute)}
 .pname{font-family:Kanit,sans-serif;font-weight:600;font-size:22px;line-height:1.2}
@@ -162,7 +162,7 @@ input[type=datetime-local]{font:inherit;font-size:16px;color:var(--ink);backgrou
 .ch b{font:600 24px/1.1 Kanit,sans-serif}.ch b small{font-size:15px;color:var(--mute);font-weight:500}
 .ch span{color:#fff;font:600 15px Kanit,sans-serif;padding:4px 12px;border-radius:999px}
 .cbar{height:10px;border-radius:5px;background:color-mix(in srgb,var(--ink) 12%,transparent);margin:8px 0 4px;overflow:hidden}.cbar i{display:block;height:100%;border-radius:5px}
-.cnote{margin:6px 0 10px;font-weight:600;color:#c0262d;font-size:15px}
+.cnote{margin:6px 0 10px;font-weight:600;color:light-dark(#c0262d,#ff8f8f);font-size:15px}
 .cfh{margin-top:16px;font-weight:600;font-size:14px}
 .cfl{list-style:none;padding:0;margin:6px 0 0;font-size:14px}
 .cfl li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid color-mix(in srgb,var(--sun) 25%,transparent);margin:0}
@@ -185,14 +185,14 @@ html[lang=th] .p3 .en,html[lang=en] .p3 .th{display:none}
 .p3 .fk>div{background:var(--sunbg);border-radius:10px;padding:10px 12px}
 .p3 .fk b{display:block;font-family:Kanit,sans-serif;font-size:24px;font-weight:600;white-space:nowrap}
 .p3 .fk span{font-size:13px;color:var(--mute)}
-.p3 .fchk{list-style:none;padding:0;margin:10px 0 0;font-size:13.5px}.p3 .fchk li{margin:4px 0}.p3 .fchk .warn{color:#b4540a}.p3 .fchk .ok{color:#2f8f5b}
+.p3 .fchk{list-style:none;padding:0;margin:10px 0 0;font-size:13.5px}.p3 .fchk li{margin:4px 0}.p3 .fchk .warn{color:light-dark(#a34708,#ffb27a)}.p3 .fchk .ok{color:#2f8f5b}
 .p3 .fcum{width:100%;height:auto;display:block}
 @media (max-width:760px){.p3 .fgrid{grid-template-columns:1fr}.p3 .fg{grid-template-columns:1fr}}
 .p3 .fg label small.hlp{font-size:12px;line-height:1.4;color:var(--mute);font-weight:400}
 .p3 details.gl{margin-top:10px}.p3 details.gl dl{margin:0;font-size:13.5px}.p3 details.gl dt{font-weight:600;margin-top:6px}.p3 details.gl dd{margin:0;color:var(--mute)}
 
-.p3 .tarres{background:#eef6ff;border-left:4px solid #1f5fa8;padding:8px 12px;border-radius:6px;font-size:14px;margin:10px 0}
-.p3 .p3need{background:#fff4e5;border-left:4px solid #d9822b;padding:10px 12px;border-radius:6px;font-weight:600;margin:10px 0}
+.p3 .tarres{background:light-dark(#eef6ff,#16263a);color:var(--ink);border-left:4px solid light-dark(#1f5fa8,#6fa8ea);padding:8px 12px;border-radius:6px;font-size:14px;margin:10px 0}
+.p3 .p3need{background:light-dark(#fff4e5,#33210f);color:var(--ink);border-left:4px solid #d9822b;padding:10px 12px;border-radius:6px;font-weight:600;margin:10px 0}
 .p3 .fio{margin-top:22px;padding:16px 18px;border:2px solid var(--blue);border-radius:12px;background:color-mix(in srgb,var(--blue) 6%,transparent)}
 .p3 .fio h3{margin:0 0 8px}.p3 .fsteps{margin:0 0 8px 18px;padding:0}.p3 .fsteps li{margin:4px 0}.p3 .fprice{font-weight:600;margin:8px 0}.p3 .fprice label{display:inline-flex!important;align-items:center;gap:6px;width:auto!important;margin:0 0 0 14px!important;font-weight:400;cursor:pointer}.p3 .fprice input{width:auto!important;margin:0;accent-color:var(--sun)}
 .p3 .fio .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.p3 .fio .pick.sec{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
@@ -207,7 +207,7 @@ html[lang=th] .sr .en,html[lang=en] .sr .th{display:none}
 .lockbox button,.srgate button,#lockDlg button{min-height:42px;padding:6px 16px;border-radius:999px;border:0;background:var(--blue);color:#fff;font-weight:600;cursor:pointer;font:inherit;font-weight:600}
 .lockbox button:disabled{opacity:.45;cursor:not-allowed}
 .sr .sec,#lockDlg .sec{background:transparent!important;color:var(--blue)!important;border:1.5px solid var(--blue)!important}
-.sr .warn,.lockbox .warn{color:#b4530a;margin:8px 0 0}
+.sr .warn,.lockbox .warn{color:light-dark(#a34708,#ffb27a);margin:8px 0 0}
 #f input:disabled{opacity:.7}#f .go:disabled{opacity:.45;cursor:not-allowed}
 .srgate{margin:0 0 16px;padding:14px 16px;border:1.5px dashed var(--blue);border-radius:10px;background:color-mix(in srgb,var(--blue) 5%,transparent)}
 html.sr-house .srgate{display:none}
@@ -227,7 +227,7 @@ html.sr-house .srgate{display:none}
 .p3 .ordrow input[type=radio],.p3 #ordOk{width:20px;height:20px;flex:none;margin:0}
 .p3 .ordok{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:13.5px;line-height:1.6}.p3 .ordok label{display:block;margin:0;width:auto;font-size:inherit;font-weight:400;color:var(--ink)}.p3 .ordok ul{margin:6px 0 0;padding-left:18px}
 .p3 #ordSave{min-height:44px;padding:8px 18px;border-radius:999px;background:var(--sun);color:#fff;font:inherit;font-weight:600;border:0;cursor:pointer}
-.p3 #ordMsg.warn{color:#b4530a;font-weight:600}.p3 #ordNext{margin:8px 0 0;font-weight:600}.p3 #ordNext a{color:var(--blue)}
+.p3 #ordMsg.warn{color:light-dark(#a34708,#ffb27a);font-weight:600}.p3 #ordNext{margin:8px 0 0;font-weight:600}.p3 #ordNext a{color:var(--blue)}
 .p3 .keep{margin-top:16px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);font-size:14px}.p3 .keep p{margin:0}.p3 .keep p:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px}
 .p3 .keep #fioSave,.p3 .keep label{display:inline-flex;align-items:center;min-height:44px;width:auto;margin:0;padding:0;border:0;border-radius:0;background:none;color:var(--blue);font:inherit;font-weight:400;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .p3 .keep #fioOpen:focus-visible+label{outline:2px solid var(--blue);outline-offset:2px}
@@ -235,6 +235,8 @@ html.sr-house .srgate{display:none}
 .p3 .fgrid:has(#finCalc){grid-template-columns:minmax(0,1fr);gap:8px}
 @media(min-width:900px){.p3 .fgrid:has(#finCalc) .fg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .p3 .finok{margin:10px 0;font-weight:600}
+/* notices read like the source note under them: same size, colour and normal weight (Nipon 22 Dec) */
+.p3 .p3need,.p3 .p3need b{font-weight:400}.p3 .p3need{font-size:14px;line-height:1.55;color:var(--mute)}
 </style>
 
 <section class="band"><div class="wrap">
