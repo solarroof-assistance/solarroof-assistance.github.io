@@ -1,6 +1,6 @@
 // Solar Roof Beta V.01 service worker: offline copy of this site's own files. Same-origin GET only; nothing is sent anywhere.
 // Never touches the 'solar-roof-lock' cache (home lock record) — only caches named solar-roof-app-*.
-const V='solar-roof-app-f4542059f6'; // build_brand_site.sh stamps this from the page content, so every release drops the old saved page
+const V='solar-roof-app-64410a78db'; // build_brand_site.sh stamps this from the page content, so every release drops the old saved page
 const PRE=['./','index.html','report_sample.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(PRE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('solar-roof-app-')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
