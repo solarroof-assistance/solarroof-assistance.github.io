@@ -64,6 +64,8 @@ button{font:inherit;font-size:15px;min-height:40px;padding:6px 13px;border-radiu
 button:hover{border-color:var(--sun)}
 button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+html[lang=th] .geo .en,html[lang=en] .geo .th{display:none}
+.geo{margin-top:8px;min-height:44px;color:var(--blue)}
 .go{background:var(--sun);color:#fff;border-color:var(--sun);font-weight:600}
 .err{color:light-dark(#c0262d,#ff8f8f);font-size:14px;margin:6px 0 0;min-height:1.2em}
 .result{margin-top:16px;background:var(--sunbg);border-radius:14px;padding:18px 18px 16px}
@@ -239,6 +241,11 @@ html.sr-house .srgate{display:none}
 .p3 .finok{margin:10px 0;font-weight:600}
 /* notices read like the source note under them: same size, colour and normal weight (Nipon 22 Dec) */
 .p3 .p3need,.p3 .p3need b{font-weight:400}.p3 .p3need{font-size:14px;line-height:1.55;color:var(--mute)}
+/* price + sample link right under the part 1 result (23 Dec) */
+.fulltz{margin:18px 0 0;padding:16px 18px;border:2px solid var(--blue);border-radius:12px;max-width:760px}.fulltz h3{margin:0 0 6px;font-size:18px;line-height:1.4}
+.fulltz p,.fulltz li{font-size:14px;line-height:1.55}.fulltz p{margin:0 0 6px}.fulltz ol{margin:0 0 6px;padding-left:20px}
+.fulltz .tzl{display:flex;flex-wrap:wrap;gap:0 20px;margin:0}.fulltz .tzl a{display:inline-flex;min-height:44px;align-items:center;color:var(--blue);font-weight:600}
+html[lang=th] .fulltz .en,html[lang=en] .fulltz .th{display:none!important}
 </style>
 
 <section class="band"><div class="wrap">
@@ -262,6 +269,7 @@ html.sr-house .srgate{display:none}
       <form id="f" autocomplete="off">
         <label for="loc" data-i18n="locLbl">ตำแหน่งบ้าน (ละติจูด, ลองจิจูด)</label>
         <div class="row"><input id="loc" type="text" inputmode="decimal" data-i18n-ph="locPh" placeholder="เช่น 13.7563, 100.5018"><button class="go" type="submit" data-i18n="go">คำนวณ</button></div>
+        <button type="button" id="geo" class="geo"><span class="th">📍 ใช้ตำแหน่งปัจจุบัน</span><span class="en">📍 Use my current location</span></button>
         <p class="err" id="err"></p>
       </form>
 
@@ -289,6 +297,15 @@ html.sr-house .srgate{display:none}
         <div id="mbars"></div>
       </div>
     </div>
+  </div>
+  <div class="fulltz" id="fulltz">
+   <h3><span class="th">อยากรู้ว่ากี่ปีคืนทุน? รายงานฉบับเต็ม 10 หน้า 199 บาท</span><span class="en">How many years to pay back? Full 10-page report, 199 THB</span></h3>
+     <p style="margin:0 0 8px;font-weight:600;color:var(--sun)"><span class="th">Early bird 20 บ้านแรก 199 บาท หลังจากนั้น 299 บาท นับตามลำดับการโอนเงิน</span><span class="en">Early bird: 199 THB for the first 20 homes, then 299 THB, counted in order of payment</span></p>
+   <p><span class="th">มีปีคืนทุน ผลตอบแทน กระแสเงินสดรายปี และไฟที่ผลิตได้รายเดือนของบ้านคุณ</span><span class="en">Payback, return, yearly cash flow and monthly output for your home</span></p>
+   <ol><li><span class="th">กรอกข้อมูลการใช้ไฟ อุปกรณ์ และการเงินด้านล่าง</span><span class="en">Fill in your electricity use, equipment and finance details below</span></li>
+   <li><span class="th">บันทึกไฟล์ แล้วส่งทาง LINE @solarroofthai</span><span class="en">Save the file and send it on LINE @solarroofthai</span></li>
+   <li><span class="th">เราตรวจไฟล์ให้ก่อน แล้วจึงแจ้งวิธีโอนเงิน</span><span class="en">We check the file first, then tell you how to pay</span></li></ol>
+   <p class="tzl"><a class="th" href="report_sample_TH.pdf" target="_blank" rel="noopener">ดูตัวอย่างรายงาน (PDF)</a><a class="en" href="report_sample_EN.pdf" target="_blank" rel="noopener">See a sample report (PDF)</a> <a href="#ord"><span class="th">ไปที่กล่องสั่งซื้อ</span><span class="en">Go to the order box</span></a></p>
   </div>
   <p class="note" style="margin:18px 0 0;color:var(--ink)" data-i18n="method"><b>ที่มาของการคำนวณ:</b> ค่าแดดและอุณหภูมิเฉลี่ยรายเดือนจาก NASA POWER แปลงเป็นแดดที่ตกบนแผงตามทิศและมุมเอียง แล้วหักความสูญเสียของระบบแบบเฉลี่ย · <b>เทียบกับ Global Solar Atlas</b> (World Bank / Solargis, ข้อมูลฟรี) 6 เมือง หันทิศใต้ มุมเอียงที่เหมาะสม: หน้านี้ต่างจาก GSA ราว <b>−5.7% ถึง +2.9%</b> ส่วนใหญ่ต่ำกว่าเล็กน้อย (ดูตารางด้านล่าง) · ผลในหน้านี้เป็นการประเมินเบื้องต้น (<a href="#datasrc" style="color:var(--blue)">ข้อมูลแดดมาจากไหน แม่นแค่ไหน ↓</a>) <b>มีคำถามเรื่องการคำนวณ ติดต่อทาง LINE: <a href="https://line.me/R/ti/p/@solarroofthai" target="_blank" rel="noopener" style="color:var(--blue)">@solarroofthai</a></b></p>
 </div></section>
@@ -440,7 +457,7 @@ html.sr-house .srgate{display:none}
     <div class="fio ord" id="ord"><span id="fio"></span>
      <h3><span class="th">สั่งรายงานฉบับเต็มของบ้านคุณ · 199 บาท</span><span class="en">Order your home's full report · 199 THB</span></h3>
      <p style="margin:0 0 8px;font-weight:600;color:var(--sun)"><span class="th">Early bird 20 บ้านแรก 199 บาท หลังจากนั้น 299 บาท นับตามลำดับการโอนเงิน</span><span class="en">Early bird: 199 THB for the first 20 homes, then 299 THB, counted in order of payment</span></p>
-     <p class="note" style="margin:0 0 10px"><span class="th">ราคาต่อบ้าน 1 หลัง จ่ายครั้งเดียว · แก้ข้อมูลฟรี 2 ครั้งภายใน 30 วัน โดยตำแหน่งบ้านและเลขมิเตอร์ต้องเป็นชุดเดิม · ยังไม่ต้องโอนเงินตอนนี้ เราตรวจไฟล์ให้ก่อน</span><span class="en">Per home, paid once · 2 free corrections within 30 days, for the same home location and meter number · No payment yet: we check your file first</span></p>
+     <p class="note" style="margin:0 0 10px"><span class="th">ราคาต่อบ้าน 1 หลัง จ่ายครั้งเดียว · แก้ข้อมูลฟรี 2 ครั้งภายใน 30 วัน โดยตำแหน่งบ้านและเลขมิเตอร์ต้องเป็นชุดเดิม · ยังไม่ต้องโอนเงินตอนนี้ เราตรวจไฟล์ให้ก่อน · ส่งรายงานภายใน 3 วันหลังโอนเงิน · ถ้าเราทำรายงานให้ไม่ได้ คืนเงินเต็มจำนวน</span><span class="en">Per home, paid once · 2 free corrections within 30 days, for the same home location and meter number · No payment yet: we check your file first · Report sent within 3 days of payment · Full refund if we cannot make the report</span></p>
      <p class="ordrow"><label for="ordMeter"><span class="th">เลขมิเตอร์ไฟฟ้า 4 ตัวท้าย</span><span class="en">Last 4 digits of the electricity meter number</span></label> <input id="ordMeter" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" aria-describedby="ordMeterH"></p>
      <p class="note" id="ordMeterH" style="margin:0 0 10px"><span class="th">ดูหมายเลขเครื่องบนหน้าปัดมิเตอร์ ไม่ใช่หน่วยไฟที่อ่านได้ และไม่ใช่หมายเลขผู้ใช้ไฟฟ้าบนบิล ใช้ตรวจว่าการขอแก้เป็นบ้านหลังเดิม</span><span class="en">Use the serial number on the meter's face, not the kWh reading and not the customer number on your bill. It is used to check that a correction is for the same home.</span></p>
      <p class="ordrow"><span class="th">ภาษาของรายงาน</span><span class="en">Report language</span> <label><input type="radio" name="ordLang" value="th" checked> ไทย</label> <label><input type="radio" name="ordLang" value="en"> English</label></p>
@@ -696,6 +713,12 @@ function calc(){
 }
 function parseLoc(s){const m=String(s).match(/(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)/);if(!m)return null;let a=+m[1],b=+m[2];if(a>b){const t=a;a=b;b=t}return{lat:a,lon:b}}
 $('f').addEventListener('submit',e=>{e.preventDefault();const p=parseLoc($('loc').value);if(!p){$('err').textContent=t('errFmt');return}st.lat=p.lat;st.lon=p.lon;st.name='';calc()});
+// phone GPS: runs only on tap; the position stays in this browser
+$('geo').addEventListener('click',()=>{const G=(a,b)=>document.documentElement.lang==='en'?b:a,b=$('geo'),er=x=>{b.disabled=false;$('err').textContent=x};
+ const no=()=>er(G('หาตำแหน่งไม่ได้ ลองเปิดเว็บใน Safari หรือ Chrome แล้วอนุญาตให้ใช้ตำแหน่ง หรือแตะบนแผนที่แทน','Location not available. Open this page in Safari or Chrome and allow location, or tap the map instead'));
+ if(!navigator.geolocation)return no();
+ b.disabled=true;$('err').textContent=G('กำลังหาตำแหน่ง…','Finding your location…');
+ navigator.geolocation.getCurrentPosition(p=>{er('');st.lat=p.coords.latitude;st.lon=p.coords.longitude;st.name='';calc()},no,{enableHighAccuracy:true,timeout:15000,maximumAge:60000})});
 function renderFaces(){$('faces').innerHTML=st.faces.map((f,i)=>`<tr data-i="${i}"><td><span class="sw" style="background:${FCOL[i]}"></span>${i+1}</td>
 <td data-l="${t('lDir')}"><div class="dirc"><input data-k="b" type="number" inputmode="numeric" min="0" max="360" step="1" value="${f.b}" aria-label="${t('aDir')(i+1)}"><span class="dn">${dirName(f.b)}</span></div></td>
 <td class="n" data-l="${t('lW')}"><input data-k="w" type="number" inputmode="numeric" min="0" max="100000" step="50" value="${f.w}" aria-label="${t('aW')(i+1)}"></td>
