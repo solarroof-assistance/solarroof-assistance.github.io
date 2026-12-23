@@ -15,6 +15,17 @@
  addEventListener('load',function(){setTimeout(toChrome,300)})})();
 </script>
 
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://solarroof-assistance.github.io/">
+<meta property="og:site_name" content="Solar Roof Assistant">
+<meta property="og:title" content="คำนวณไฟโซลาร์หลังคาบ้าน">
+<meta property="og:description" content="ดูว่าแผงโซลาร์บนหลังคาบ้านคุณผลิตไฟได้ปีละกี่หน่วย ตามตำแหน่ง ทิศ และมุมหลังคา">
+<meta property="og:image" content="https://solarroof-assistance.github.io/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="บ้านคุณผลิตไฟจากแดดได้เท่าไหร่">
+<meta property="og:locale" content="th_TH">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="คำนวณว่าแผงโซลาร์บนหลังคาบ้านในประเทศไทยผลิตไฟได้ปีละกี่หน่วย (kWh) ตามตำแหน่ง ทิศ และมุมเอียงของหลังคาแต่ละด้าน">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f26b1d">
@@ -382,7 +393,7 @@ html.sr-house .srgate{display:none}
       <label><span class="th">สัมประสิทธิ์อุณหภูมิ Pmax (%/°C)</span><span class="en">Temp. coefficient Pmax (%/°C)</span><input id="p3gam" type="number" step="0.01" max="0"></label>
       <label><span class="th">แผงเสื่อมปีแรก (%)</span><span class="en">Degradation year 1 (%)</span><input id="p3d1" type="number" step="0.1" min="0"></label>
       <label><span class="th">แผงเสื่อมต่อปีหลังจากนั้น (%)</span><span class="en">Degradation per year after (%)</span><input id="p3da" type="number" step="0.05" min="0"></label>
-      <p class="note" style="grid-column:1/-1;margin:0"><span class="th">แผงเสื่อม: ตัวเลขนี้ผู้ผลิตบอกไว้ในdatasheet หรือใบรับประกัน ปีแรกแผงจะลดลงมากที่สุด ปีต่อๆ ไปลดน้อยลงและเท่ากันทุกปี (ตัวอย่าง: ปีแรก 1% ปีต่อไป 0.35% ต่อปี)</span><span class="en">Module degradation: take it from the manufacturer's datasheet or power warranty. Year 1 has the largest drop; later years are smaller and steady (e.g. 1% in year 1, then 0.35%/yr)</span></p>
+      <p class="note" style="grid-column:1/-1;margin:0"><span class="th">แผงเสื่อม: ตัวเลขนี้ผู้ผลิตบอกไว้ใน datasheet หรือใบรับประกัน ปีแรกแผงจะลดลงมากที่สุด ปีต่อๆ ไปลดน้อยลงและเท่ากันทุกปี (ตัวอย่าง: ปีแรก 1% ปีต่อไป 0.35% ต่อปี)</span><span class="en">Module degradation: take it from the manufacturer's datasheet or power warranty. Year 1 has the largest drop; later years are smaller and steady (e.g. 1% in year 1, then 0.35%/yr)</span></p>
       <label><span class="th">Inverter: ยี่ห้อ / รุ่น</span><span class="en">Inverter: make / model</span><input id="p3inv" type="text"></label>
       <label><span class="th">กำลัง AC ของ inverter (kW)</span><span class="en">Inverter AC power (kW)</span><input id="p3kw" type="number" step="0.1" min="0"></label>
       <label><span class="th">ประสิทธิภาพ inverter (%)</span><span class="en">Inverter efficiency (%)</span><input id="p3eta" type="number" step="0.1" min="80" max="100"></label>
@@ -887,18 +898,18 @@ p3sub:['เงินที่รัฐคืนให้หลังติดต
 p3bb:['ราคาที่การไฟฟ้าซื้อไฟส่วนที่บ้านใช้ไม่หมด ราคานี้ถูกกว่าค่าไฟที่เราซื้อ ใช้เองในบ้านจึงได้เงินมากกว่าขาย','What the utility pays for power the house doesn\'t use. It\'s less than you pay for power, so using it at home is worth more than selling it'],
 p3by:['การไฟฟ้ารับซื้อกี่ปีตามสัญญา','How many years the utility buys, per the contract'],
 p3buy:['ถ้าเข้า ไฟที่บ้านใช้ไม่หมดจะขายให้การไฟฟ้าได้ ถ้าไม่เข้า ไฟส่วนที่เหลือไม่ได้เงิน','If yes, power the house doesn\'t use is sold to the utility; if no, that power earns nothing'],
-p3mod:['ดูในใบเสนอราคา หรือในdatasheet ของแผง','From the quote or the module datasheet'],
-p3mt:['ชนิดของแผง ดูในdatasheet ใส่ไว้เป็นข้อมูลเฉยๆ ไม่มีผลกับการคำนวณ','Module type from the datasheet; for the record only, it doesn\'t change the result'],
-p3wp:['แผง 1 แผงผลิตไฟได้กี่วัตต์ ดูในdatasheet','How many watts one module makes, from the datasheet'],
-p3imp:['กระแสไฟที่แผงจ่ายตอนแดดจัด ดูในdatasheet (Imp) ใช้เช็คว่า inverter รับไหวไหม','Current the module gives in strong sun, "Imp" on the datasheet. Used to check the inverter can take it'],
-p3gam:['แผงยิ่งร้อนยิ่งผลิตไฟได้น้อยลง ค่านี้บอกว่าร้อนขึ้น 1 องศา ไฟลดกี่ % ดูในdatasheet ตัวเลขยิ่งใกล้ 0 ยิ่งดี','The hotter the module, the less power it makes. This says how many % it loses per degree. From the datasheet; closer to 0 is better'],
-p3d1:['แผงจะผลิตไฟได้น้อยลงทีละนิดทุกปี ปีแรกลดมากที่สุด ดูในdatasheet หรือใบรับประกันแผง','Modules make a little less power each year, most in the first year. From the datasheet or the warranty'],
+p3mod:['ดูในใบเสนอราคา หรือใน datasheet ของแผง','From the quote or the module datasheet'],
+p3mt:['ชนิดของแผง ดูใน datasheet ใส่ไว้เป็นข้อมูลเฉยๆ ไม่มีผลกับการคำนวณ','Module type from the datasheet; for the record only, it doesn\'t change the result'],
+p3wp:['แผง 1 แผงผลิตไฟได้กี่วัตต์ ดูใน datasheet','How many watts one module makes, from the datasheet'],
+p3imp:['กระแสไฟที่แผงจ่ายตอนแดดจัด ดูใน datasheet (Imp) ใช้เช็คว่า inverter รับไหวไหม','Current the module gives in strong sun, "Imp" on the datasheet. Used to check the inverter can take it'],
+p3gam:['แผงยิ่งร้อนยิ่งผลิตไฟได้น้อยลง ค่านี้บอกว่าร้อนขึ้น 1 องศา ไฟลดกี่ % ดูใน datasheet ตัวเลขยิ่งใกล้ 0 ยิ่งดี','The hotter the module, the less power it makes. This says how many % it loses per degree. From the datasheet; closer to 0 is better'],
+p3d1:['แผงจะผลิตไฟได้น้อยลงทีละนิดทุกปี ปีแรกลดมากที่สุด ดูใน datasheet หรือใบรับประกันแผง','Modules make a little less power each year, most in the first year. From the datasheet or the warranty'],
 p3da:['ตั้งแต่ปีที่ 2 ไปแผงลดลงปีละกี่ % ตามที่ผู้ผลิตบอก','How many % a year the module drops from year 2 on, per the manufacturer'],
 p3inv:['เครื่องแปลงไฟจากแผงให้เป็นไฟบ้าน ดูในใบเสนอราคา','The box that turns panel power into household power; from the quote'],
-p3kw:['inverter จ่ายไฟออกได้สูงสุดกี่ kW ดูในdatasheet','The most power the inverter can put out, in kW, from its datasheet'],
-p3eta:['แปลงไฟแล้วเหลือกี่ % ดูในdatasheet ใช้ค่า European efficiency','How much power is left after conversion, in %. Use the "European efficiency" on the datasheet'],
+p3kw:['inverter จ่ายไฟออกได้สูงสุดกี่ kW ดูใน datasheet','The most power the inverter can put out, in kW, from its datasheet'],
+p3eta:['แปลงไฟแล้วเหลือกี่ % ดูใน datasheet ใช้ค่า European efficiency','How much power is left after conversion, in %. Use the "European efficiency" on the datasheet'],
 p3nm:['inverter มีช่องรับสายจากแผงกี่ชุด หลังคา 2 ด้านควรแยกเข้าคนละช่อง','How many separate panel inputs the inverter has; a roof with 2 sides should use one each'],
-p3ia:['แต่ละช่องรับกระแสได้สูงสุดเท่าไร ดูในdatasheet (Max input current per MPPT)','The most current each input takes, "max input current per MPPT" on the datasheet'],
+p3ia:['แต่ละช่องรับกระแสได้สูงสุดเท่าไร ดูใน datasheet (Max input current per MPPT)','The most current each input takes, "max input current per MPPT" on the datasheet'],
 p3esc:['ค่าไฟน่าจะขึ้นปีละกี่ % ไม่มีใครรู้แน่ ถ้าไม่อยากให้ตัวเลขดูดีเกินจริง ใส่ 0','How many % a year you expect power prices to rise. Nobody knows for sure. Enter 0 so the result doesn\'t look better than it is'],
 p3bb2:['หมดสัญญาแล้วไม่รู้ว่าการไฟฟ้าจะยังรับซื้อไหม ใส่ 0 ตัวเลขจะได้ไม่ดูดีเกินจริง','Nobody knows if the utility will still buy after the contract ends. Enter 0 so the result doesn\'t look better than it is'],
 p3om:['ค่าล้างแผงและตรวจเช็คระบบต่อปี','Yearly cost of cleaning the panels and checking the system'],
